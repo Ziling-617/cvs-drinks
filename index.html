@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <link rel="icon" href="data:," />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVS BAR｜超商微醺實驗室</title>
+  <style>
+    :root {
+      --bg: #f5f2eb; --card-bg: #fffdf9; --surface: #ece7dc; --ink: #23303d; --ink-soft: #435364;
+      --amber: #c46d34; --amber-soft: #f7eadc; --amber-dark: #8f4b1d; --tea: #2f5e45; --tea-soft: #e4efe8;
+      --muted: #6f655b; --border: #dfd7ca; --shadow: 0 10px 26px rgba(35,48,61,0.08);
+      --danger: #a84848; --danger-soft: #f7e6e6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; padding-bottom: 64px; }
+
+    header { max-width: 1080px; margin: 0 auto; padding: 20px 18px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand-wrap { display: flex; flex-direction: column; }
+    .brand { font-size: 1.28rem; font-weight: 800; letter-spacing: 0.08em; color: var(--ink); }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .proto-badge { font-size: 0.72rem; background: var(--amber-soft); color: var(--amber-dark); padding: 4px 10px; border-radius: 999px; border: 1px solid #e7cbb0; }
+
+    .btn-primary { background: var(--ink); color: #fffdf9; border: none; padding: 9px 16px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; font-family: inherit; cursor: pointer; transition: opacity .2s, transform .15s; }
+    .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+    .btn-amber { background: var(--amber); color: #fffdf9; border: none; padding: 9px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; font-family: inherit; cursor: pointer; transition: opacity .2s, transform .15s; }
+    .btn-amber:hover { opacity: .92; transform: translateY(-1px); }
+    .btn-outline { background: var(--card-bg); color: var(--ink); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-family: inherit; cursor: pointer; transition: background .15s, border-color .15s; }
+    .btn-outline:hover { background: var(--surface); border-color: #c9beae; }
+
+    .nav-wrap { max-width: 1080px; margin: 0 auto 18px; padding: 0 18px; }
+    .nav-tabs { display: inline-flex; background: var(--surface); padding: 4px; border-radius: 999px; gap: 4px; flex-wrap: wrap; }
+    .nav-tab { border: none; background: transparent; color: var(--muted); padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 0.88rem; cursor: pointer; transition: all .18s; }
+    .nav-tab.active { background: var(--card-bg); color: var(--ink); font-weight: 700; box-shadow: 0 2px 8px rgba(35,48,61,0.08); }
+
+    .hero { max-width: 1080px; margin: 0 auto 18px; padding: 0 18px; }
+    .hero-card { background: linear-gradient(135deg,#23303d 0%,#314354 68%,#4d3b32 100%); color: #fffdf9; border-radius: 22px; padding: 24px 22px; box-shadow: var(--shadow); }
+    .hero-card h1 { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; letter-spacing: .03em; }
+    .hero-card p { font-size: 0.88rem; color: #dce3ea; margin-bottom: 16px; max-width: 640px; }
+    .hero-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-input { flex: 1 1 260px; padding: 11px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,253,249,.96); color: var(--ink); font-family: inherit; font-size: 0.92rem; outline: none; }
+    .search-input:focus { box-shadow: 0 0 0 3px rgba(196,109,52,.35); }
+    .draw-result { margin-top: 14px; background: rgba(255,253,249,.12); border: 1px dashed rgba(255,253,249,.38); border-radius: 14px; padding: 12px 16px; display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .draw-result.open { display: flex; }
+    .draw-info strong { font-size: 1.02rem; color: #fff; }
+    .draw-info span { display: block; font-size: 0.82rem; color: #e7eef4; margin-top: 2px; }
+
+    .filters { max-width: 1080px; margin: 0 auto 14px; padding: 0 18px; display: grid; gap: 10px; }
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .filter-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-right: 4px; min-width: 58px; }
+    .pill { background: var(--card-bg); border: 1px solid var(--border); color: var(--ink-soft); padding: 5px 13px; border-radius: 999px; font-size: 0.82rem; font-family: inherit; cursor: pointer; transition: all .15s; }
+    .pill:hover { background: var(--surface); color: var(--ink); }
+    .pill.active { background: var(--ink); color: #fffdf9; border-color: var(--ink); font-weight: 600; }
+    .pill.cluster-pill.active { background: var(--tea); border-color: var(--tea); }
+    .pill.abv-pill.active { background: var(--amber); border-color: var(--amber); }
+
+    .toolbar-meta { max-width: 1080px; margin: 0 auto 16px; padding: 0 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .count-text { font-size: 0.84rem; color: var(--muted); }
+    .sort-select { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-bg); font-family: inherit; font-size: 0.82rem; color: var(--ink); outline: none; }
+
+    .grid { max-width: 1080px; margin: 0 auto; padding: 0 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .flip-card { background: transparent; height: 460px; perspective: 1100px; cursor: pointer; border-radius: 20px; }
+    .flip-card.pulse .flip-card-front, .flip-card.pulse .flip-card-back { animation: pulseRing 1.3s ease-out 2; }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(196,109,52,.55); border-color: var(--amber); }
+      70% { box-shadow: 0 0 0 12px rgba(196,109,52,0); border-color: var(--amber); }
+      100% { box-shadow: var(--shadow); border-color: var(--border); }
+    }
+    .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform .58s cubic-bezier(.23,1,.32,1); transform-style: preserve-3d; }
+    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-card-front, .flip-card-back { position: absolute; inset: 0; backface-visibility: hidden; background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+    .flip-card-back { transform: rotateY(180deg); background: #faf6ef; padding: 16px 18px; gap: 8px; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; align-items: center; }
+    .badge { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+    .badge-official { background: var(--surface); color: var(--ink-soft); }
+    .badge-community { background: #e3eaf4; color: #2b4c7e; }
+    .badge-cluster { background: var(--tea-soft); color: var(--tea); }
+    .badge-abv { background: var(--amber-soft); color: var(--amber-dark); font-variant-numeric: tabular-nums; }
+
+    .drink-name { font-size: 1.24rem; font-weight: 800; margin-bottom: 5px; color: var(--ink); }
+    .drink-combo, .recipe-line { background: #fff5e8; border: 1px solid #ecc9a4; border-left: 4px solid var(--amber); border-radius: 12px; padding: 10px 12px; }
+    .drink-combo { margin: 6px 0 10px; }
+    .recipe-line { margin-bottom: 0; }
+    .recipe-main { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .recipe-pair { font-size: 1rem; font-weight: 800; color: var(--ink); line-height: 1.35; }
+    .recipe-ratio { background: var(--amber); color: #fffdf9; font-size: 0.96rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .recipe-meta { margin-top: 4px; font-size: 0.8rem; color: var(--amber-dark); font-weight: 600; }
+    .drink-vibe { font-size: 0.85rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .drink-author { font-size: 0.74rem; color: #82786d; margin-top: 6px; }
+
+    .mini-reactions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .mini-rx { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--surface); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .mini-rx.pos { background: var(--tea-soft); color: var(--tea); }
+    .mini-rx.warn { background: var(--amber-soft); color: var(--amber-dark); }
+
+    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 10px; border-top: 1px solid var(--surface); }
+    .card-btn-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .icon-btn { background: var(--surface); border: 1px solid transparent; color: var(--ink); padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-family: inherit; cursor: pointer; transition: all .15s; }
+    .icon-btn:hover { border-color: #c8bdb0; background: #e3dcd0; }
+    .icon-btn.fav-active { background: var(--danger-soft); color: var(--danger); border-color: #e4c2c2; }
+    .flip-hint { font-size: 0.73rem; color: var(--muted); white-space: nowrap; }
+
+    .back-title { font-size: 0.94rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .flavor-bars { display: grid; gap: 3px; }
+    .f-row { display: grid; grid-template-columns: 52px 1fr 16px; align-items: center; gap: 7px; font-size: 0.74rem; color: var(--muted); line-height: 1.25; }
+    .f-track { height: 7px; background: #e6dfd3; border-radius: 999px; overflow: hidden; }
+    .f-fill { height: 100%; background: var(--ink); border-radius: 999px; }
+    .f-fill.warm { background: var(--amber); }
+    .f-fill.tea { background: var(--tea); }
+
+    .tip-box { font-size: 0.76rem; color: var(--amber-dark); background: var(--amber-soft); padding: 6px 10px; border-radius: 10px; }
+    .sim-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+    .sim-label { font-size: 0.72rem; color: var(--muted); width: 100%; margin-bottom: 1px; }
+    .sim-chip { border: 1px dashed #b9ac9b; background: var(--card-bg); color: var(--ink); font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; cursor: pointer; font-family: inherit; transition: all .15s; }
+    .sim-chip:hover { background: var(--ink); color: #fff; border-style: solid; border-color: var(--ink); }
+
+    .state-box { grid-column: 1 / -1; text-align: center; padding: 46px 20px; background: var(--card-bg); border: 1px dashed var(--border); border-radius: 20px; color: var(--muted); font-size: 0.92rem; }
+    .state-box code { display: inline-block; margin-top: 8px; padding: 4px 10px; background: var(--surface); border-radius: 8px; color: var(--ink); font-size: 0.84rem; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(24,32,40,.52); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--card-bg); border-radius: 22px; padding: 24px 22px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 54px rgba(0,0,0,.22); }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .modal-head h2 { font-size: 1.25rem; font-weight: 800; }
+    .close-btn { background: var(--surface); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; color: var(--ink); font-size: 1rem; flex-shrink: 0; }
+    .modal-sub { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
+
+    .section-title { font-size: 0.84rem; font-weight: 700; color: var(--ink); margin: 14px 0 8px; }
+    .rx-group { display: flex; flex-wrap: wrap; gap: 7px; }
+    .rx-btn { border: 1px solid var(--border); background: var(--card-bg); color: var(--ink-soft); padding: 6px 12px; border-radius: 999px; font-size: 0.81rem; font-family: inherit; cursor: pointer; transition: all .15s; font-variant-numeric: tabular-nums; }
+    .rx-btn:hover { background: var(--surface); }
+    .rx-btn.pos.active { background: var(--tea); color: #fff; border-color: var(--tea); font-weight: 600; }
+    .rx-btn.warn.active { background: var(--amber); color: #fff; border-color: var(--amber); font-weight: 600; }
+
+    .comment-list { display: grid; gap: 9px; margin-bottom: 14px; }
+    .comment-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 0.84rem; }
+    .comment-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; gap: 6px; }
+    .tweak-pill { display: inline-block; font-size: 0.73rem; background: var(--tea-soft); color: var(--tea); padding: 2px 8px; border-radius: 999px; margin-bottom: 4px; }
+    .link-del { border: none; background: transparent; color: #9e8a8a; font-size: 0.74rem; cursor: pointer; font-family: inherit; }
+    .link-del:hover { color: var(--danger); text-decoration: underline; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-group { margin-bottom: 10px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-family: inherit; font-size: 0.88rem; color: var(--ink); outline: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--amber); }
+
+    .abv-preview { background: var(--amber-soft); color: var(--amber-dark); padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+    .slider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; background: var(--bg); padding: 12px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 2px; }
+    .slider-item input[type="range"] { width: 100%; accent-color: var(--amber); padding: 0; }
+    .dup-warn { display: none; background: var(--amber-soft); border: 1px solid #e3b991; color: var(--amber-dark); padding: 10px 12px; border-radius: 12px; font-size: 0.82rem; margin-bottom: 12px; }
+    .dup-warn.open { display: block; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+    footer { max-width: 1080px; margin: 42px auto 0; padding: 0 18px; font-size: 0.76rem; color: var(--muted); text-align: center; line-height: 1.7; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(18px); background: var(--ink); color: #fffdf9; padding: 9px 18px; border-radius: 999px; font-size: 0.84rem; opacity: 0; pointer-events: none; transition: opacity .22s, transform .22s; z-index: 200; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 560px) {
+      .form-grid, .slider-grid { grid-template-columns: 1fr; }
+      .flip-card { height: 480px; }
+      .recipe-pair { font-size: 0.96rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-wrap">
+      <div class="brand">CVS BAR</div>
+      <div class="brand-sub">超商微醺實驗室・隨手搭酒單</div>
+    </div>
+    <div class="header-actions">
+      <span class="proto-badge" title="目前投稿、投票與心得先暫存在這台裝置的瀏覽器，之後接 Supabase 即可多人同步">本機試玩版</span>
+      <button class="btn-amber" id="openSubmitBtn">＋ 投稿我的特調</button>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="all">全部酒單</button>
+      <button class="nav-tab" data-view="official">官方基本款</button>
+      <button class="nav-tab" data-view="community">網友特調</button>
+      <button class="nav-tab" data-view="favorites">我的收藏</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-card">
+      <h1>站在超商冰櫃前，不知道怎麼配？</h1>
+      <p>先選基酒或想要的口感派別，點卡片翻面看比例、6 維口感條與相似推薦；不設一星評分制，改用「推推＋客觀體感提醒」安心交流你的秘密菜單。</p>
+      <div class="hero-controls">
+        <input type="search" id="searchInput" class="search-input" placeholder="搜尋酒名、基酒、飲料（例：養樂多、無糖綠、梅酒、Highball）..." />
+        <button class="btn-amber" id="drawBtn">🎲 30 秒隨機抽一杯</button>
+      </div>
+      <div class="draw-result" id="drawResult">
+        <div class="draw-info" id="drawInfo"></div>
+        <button class="btn-outline" id="drawOpenBtn" style="border-color: rgba(255,255,255,0.4); background: #fffdf9;">看配方與心得</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="filters">
+    <div class="filter-row" id="baseFilterRow">
+      <span class="filter-label">基酒</span>
+    </div>
+    <div class="filter-row" id="clusterFilterRow">
+      <span class="filter-label">口感派別</span>
+    </div>
+    <div class="filter-row" id="abvFilterRow">
+      <span class="filter-label">微醺程度</span>
+    </div>
+  </section>
+
+  <div class="toolbar-meta">
+    <span class="count-text" id="countText">載入酒單中...</span>
+    <select id="sortSelect" class="sort-select" aria-label="排序與標記篩選">
+      <optgroup label="排序方式">
+        <option value="default">排序：預設順序</option>
+        <option value="popular">排序：推推最多</option>
+        <option value="comments_desc">排序：試喝心得最多</option>
+        <option value="abv_asc">排序：酒精度低 → 高</option>
+        <option value="abv_desc">排序：酒精度高 → 低</option>
+      </optgroup>
+      <optgroup label="只看有標記的酒單">
+        <option value="rx_only:repurchase">篩選：會回購</option>
+        <option value="rx_only:smooth">篩選：超順口</option>
+        <option value="rx_only:tried">篩選：已試喝</option>
+        <option value="rx_only:food_pair">篩選：配炸物很搭</option>
+        <option value="rx_only:sweet_warn">篩選：偏甜注意</option>
+        <option value="rx_only:strong_warn">篩選：酒感比想像重</option>
+        <option value="rx_only:more_ice">篩選：多點冰更好</option>
+        <option value="has_comments">篩選：已有試喝心得</option>
+      </optgroup>
+    </select>
+  </div>
+
+  <main class="grid" id="drinksGrid"></main>
+
+  <footer>
+    預估酒精度為依常見酒款濃度的未計融水近似值（實際會隨品牌與冰塊融水略有差異）。<br />
+    未滿 18 歲請勿飲酒，理性飲酒、酒後不開車。<br />
+    ※ 目前投稿、投票與試喝心得暫存於此瀏覽器（localStorage），串接 Supabase 後即可開放給大家跨裝置共用。
+  </footer>
+
+  <!-- 詳情／投票／試喝心得 Modal（無一星評分制） -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="tag-row" id="dTags" style="margin-bottom:6px;"></div>
+          <h2 id="dTitle">—</h2>
+        </div>
+        <button class="close-btn" id="closeDetailBtn" aria-label="關閉">✕</button>
+      </div>
+      <div class="recipe-line" id="dRecipe" style="margin-bottom:10px;"></div>
+      <p style="font-size:0.86rem; color:var(--ink-soft); margin-bottom:8px;" id="dVibe"></p>
+      <div class="tip-box" id="dTip" style="margin-bottom:10px;"></div>
+
+      <div class="section-title">推推區（表達喜歡）</div>
+      <div class="rx-group" id="dRxPos"></div>
+
+      <div class="section-title">體感提醒（客觀標記，幫下一位避雷）</div>
+      <div class="rx-group" id="dRxWarn"></div>
+
+      <div class="section-title">試喝心得 / 微調建議<span id="dCommentCount"></span></div>
+      <div class="comment-list" id="dCommentList"></div>
+
+      <form id="commentForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>你的暱稱（選填）</label>
+            <input type="text" id="cAuthor" maxlength="16" placeholder="預設：匿名酒友" />
+          </div>
+          <div class="form-group">
+            <label>我有改配方（選填）</label>
+            <input type="text" id="cTweak" maxlength="40" placeholder="例：雪碧換一半氣泡水" />
+          </div>
+          <div class="form-group full">
+            <label>喝起來感覺如何？</label>
+            <textarea id="cContent" rows="2" required maxlength="160" placeholder="分享真實口感或適合搭的超商宵夜（160 字內）..."></textarea>
+          </div>
+        </div>
+        <div class="modal-actions" style="justify-content:space-between;">
+          <button type="button" class="link-del" id="dDeleteDrinkBtn" style="display:none;">刪除這杯自創投稿</button>
+          <button type="submit" class="btn-primary">送出心得</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 投稿自創特調 Modal -->
+  <div class="modal-backdrop" id="submitModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2>投稿我的超商特調</h2>
+          <p class="modal-sub" style="margin-bottom:0;">自己取一個好記又好笑的名字，幫大家整理下一杯秘密菜單！</p>
+        </div>
+        <button class="close-btn" id="closeSubmitBtn" aria-label="關閉">✕</button>
+      </div>
+      <form id="submitForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>自取酒名 *</label>
+            <input type="text" id="sName" required maxlength="24" placeholder="例：週五報復性特調" />
+          </div>
+          <div class="form-group">
+            <label>你的暱稱（選填）</label>
+            <input type="text" id="sAuthor" maxlength="16" placeholder="預設：匿名調酒師" />
+          </div>
+          <div class="form-group">
+            <label>基酒分類 *</label>
+            <select id="sBaseType">
+              <option value="伏特加">伏特加</option>
+              <option value="琴酒">琴酒</option>
+              <option value="威士忌">威士忌</option>
+              <option value="燒酒">燒酒</option>
+              <option value="利口酒">利口酒</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>實際酒款（選填）</label>
+            <input type="text" id="sBaseItem" maxlength="20" placeholder="例：原味燒酒、梅酒" />
+          </div>
+          <div class="form-group">
+            <label>基酒酒精度 (%) *</label>
+            <input type="number" id="sBaseAbv" min="1" max="80" step="0.5" value="40" required />
+          </div>
+          <div class="form-group">
+            <label>搭配飲料 *</label>
+            <input type="text" id="sMixer" required maxlength="32" placeholder="例：冬瓜檸檬+氣泡水" />
+          </div>
+          <div class="form-group">
+            <label>飲料酒精度 (%)（啤酒才填）</label>
+            <input type="number" id="sMixerAbv" min="0" max="20" step="0.5" value="0" />
+          </div>
+          <div class="form-group">
+            <label>酒 : 飲料比例 *</label>
+            <input type="text" id="sRatio" required value="1:3" placeholder="例：1:3 或 1:4" />
+          </div>
+          <div class="form-group full">
+            <label>冰塊建議（選填）</label>
+            <input type="text" id="sIce" maxlength="20" value="冰塊" placeholder="例：大冰塊 / 冰鎮免冰" />
+          </div>
+        </div>
+
+        <div class="abv-preview" id="abvPreview">預估酒精度：約 10.0%（偏有感・未計融水）</div>
+
+        <div class="section-title" style="margin-top:6px;">體感預估（用來幫你自動分群＋找相似）</div>
+        <div class="slider-grid">
+          <div class="slider-item"><label><span>甜度</span><span id="v_sweet">3</span></label><input type="range" id="s_sweet" min="1" max="5" value="3" /></div>
+          <div class="slider-item"><label><span>酸度</span><span id="v_sour">2</span></label><input type="range" id="s_sour" min="1" max="5" value="2" /></div>
+          <div class="slider-item"><label><span>氣泡</span><span id="v_bubble">4</span></label><input type="range" id="s_bubble" min="1" max="5" value="4" /></div>
+          <div class="slider-item"><label><span>茶／咖啡</span><span id="v_tea_coffee">1</span></label><input type="range" id="s_tea_coffee" min="1" max="5" value="1" /></div>
+          <div class="slider-item"><label><span>奶感</span><span id="v_creamy">1</span></label><input type="range" id="s_creamy" min="1" max="5" value="1" /></div>
+          <div class="slider-item"><label><span>酒感</span><span id="v_booze">2</span></label><input type="range" id="s_booze" min="1" max="5" value="2" /></div>
+        </div>
+
+        <div class="form-group">
+          <label>喝起來像什麼？（選填）</label>
+          <input type="text" id="sVibe" maxlength="80" placeholder="例：像夜市賣的升級版冰沙，喝太快容易微醺" />
+        </div>
+        <div class="form-group">
+          <label>避雷／加分小提醒（選填）</label>
+          <input type="text" id="sTip" maxlength="80" placeholder="例：不要買太甜的飲料底，不然第二口會膩" />
+        </div>
+
+        <div class="dup-warn" id="dupWarn"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancelSubmitBtn">取消</button>
+          <button type="submit" class="btn-amber" id="confirmSubmitBtn">發布到我的特調</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const LS_CUSTOM = "cvsbar_custom_drinks_v1";
+    const LS_REACTIONS = "cvsbar_reactions_v1";
+    const LS_COMMENTS = "cvsbar_comments_v1";
+    const LS_FAVS = "cvsbar_favorites_v1";
+
+    const FLAVOR_KEYS = ["sweet", "sour", "bubble", "tea_coffee", "creamy", "booze"];
+    const FLAVOR_LABELS = {
+      sweet: "甜度",
+      sour: "酸度",
+      bubble: "氣泡",
+      tea_coffee: "茶咖啡",
+      creamy: "奶感",
+      booze: "酒感"
+    };
+    const FLAVOR_BAR_CLASS = {
+      sweet: "warm",
+      sour: "warm",
+      bubble: "",
+      tea_coffee: "tea",
+      creamy: "",
+      booze: ""
+    };
+
+    const REACTIONS_POS = [
+      { key: "repurchase", label: "會回購" },
+      { key: "smooth", label: "超順口" },
+      { key: "tried", label: "已試喝" }
+    ];
+    const REACTIONS_WARN = [
+      { key: "sweet_warn", label: "偏甜注意" },
+      { key: "strong_warn", label: "酒感比想像重" },
+      { key: "more_ice", label: "多點冰更好" },
+      { key: "food_pair", label: "配炸物很搭" }
+    ];
+    const ALL_REACTIONS = [...REACTIONS_POS, ...REACTIONS_WARN];
+    const DEFAULT_BASE_ABV = { "伏特加": 40, "琴酒": 40, "威士忌": 40, "燒酒": 16.5, "利口酒": 15 };
+
+    let officialDrinks = [];
+    let customDrinks = loadJson(LS_CUSTOM, []);
+    let reactionsMap = loadJson(LS_REACTIONS, {});
+    let commentsMap = loadJson(LS_COMMENTS, {});
+    let favorites = new Set(loadJson(LS_FAVS, []));
+
+    let currentView = "all";
+    let filterBase = "全部";
+    let filterCluster = "全部";
+    let filterAbv = "全部";
+    let sortMode = "default";
+    let searchQuery = "";
+    let activeDetailId = null;
+    let lastDrawnId = null;
+    let pendingDupBypass = false;
+
+    const drinksGrid = document.getElementById("drinksGrid");
+    const countText = document.getElementById("countText");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const drawResult = document.getElementById("drawResult");
+    const drawInfo = document.getElementById("drawInfo");
+    const detailModal = document.getElementById("detailModal");
+    const submitModal = document.getElementById("submitModal");
+    const toastEl = document.getElementById("toast");
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        showToast("瀏覽器儲存空間已滿，無法保存");
+      }
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    function getAllDrinks() {
+      return [
+        ...officialDrinks.map(d => ({ ...d, source: "official" })),
+        ...customDrinks.map(d => ({ ...d, source: "community" }))
+      ];
+    }
+
+    function parseRatio(raw) {
+      const s = String(raw || "").trim().replace(/：/g, ":").replace(/比/g, ":");
+      const m = s.match(/^(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)$/);
+      if (!m) return null;
+      const ra = parseFloat(m[1]);
+      const rm = parseFloat(m[2]);
+      if (!(ra > 0 && rm > 0)) return null;
+      return { ra, rm, text: `${ra}:${rm}` };
+    }
+
+    function calcAbv(baseAbv, mixerAbv, ratioObj) {
+      if (!ratioObj) return null;
+      const val = (ratioObj.ra * baseAbv + ratioObj.rm * mixerAbv) / (ratioObj.ra + ratioObj.rm);
+      return Math.round(val * 10) / 10;
+    }
+
+    function getAbvLevel(abv) {
+      if (abv === null || Number.isNaN(abv)) return "未知";
+      if (abv <= 5.0) return "輕微醺";
+      if (abv <= 8.0) return "剛剛好";
+      return "偏有感";
+    }
+
+    function assignClusterLabel(flavors) {
+      if (flavors.tea_coffee >= 3.5) return "茶感清爽派";
+      if (flavors.bubble >= 3.5 && flavors.booze >= 2.0) return "氣泡爽口派";
+      if (flavors.sweet >= 3.5 && flavors.booze <= 1.8) return "甜甜微醺派";
+      return "順口不氣泡派";
+    }
+
+    // StandardScaler + Cosine Similarity（與 process_drinks.py 同一套算法）
+    function getScalerStats(drinks) {
+      const means = {};
+      const stds = {};
+      FLAVOR_KEYS.forEach(k => {
+        const vals = drinks.map(d => Number(d.flavors?.[k] ?? 1));
+        const mean = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length);
+        const variance = vals.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, vals.length);
+        means[k] = mean;
+        stds[k] = Math.sqrt(variance);
+      });
+      return { means, stds };
+    }
+
+    function computeCosineSim(f1, f2, stats) {
+      let dot = 0, n1 = 0, n2 = 0;
+      FLAVOR_KEYS.forEach(k => {
+        const s = stats.stds[k];
+        const v1 = s > 0 ? ((Number(f1?.[k] ?? 1)) - stats.means[k]) / s : 0;
+        const v2 = s > 0 ? ((Number(f2?.[k] ?? 1)) - stats.means[k]) / s : 0;
+        dot += v1 * v2;
+        n1 += v1 * v1;
+        n2 += v2 * v2;
+      });
+      if (n1 === 0 || n2 === 0) return 0;
+      return dot / (Math.sqrt(n1) * Math.sqrt(n2));
+    }
+
+    function findSimilarForFlavors(flavors, excludeId = null) {
+      const all = getAllDrinks();
+      if (all.length === 0) return [];
+      const stats = getScalerStats(all);
+      return all
+        .filter(d => d.id !== excludeId)
+        .map(d => ({ id: d.id, name: d.name, score: Math.round(computeCosineSim(flavors, d.flavors, stats) * 100) / 100 }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 5);
+    }
+
+    function getReactionState(drinkId, key) {
+      return Boolean(reactionsMap[drinkId]?.[key]);
+    }
+
+    function getReactionCount(drinkId, key) {
+      return getReactionState(drinkId, key) ? 1 : 0;
+    }
+
+    function getPositiveScore(drinkId) {
+      return REACTIONS_POS.reduce((sum, r) => sum + getReactionCount(drinkId, r.key), 0);
+    }
+
+    function getCommentCount(drinkId) {
+      return (commentsMap[drinkId] || []).length;
+    }
+
+    function getReactionLabel(key) {
+      return ALL_REACTIONS.find(r => r.key === key)?.label || key;
+    }
+
+    function getFilteredDrinks() {
+      const q = searchQuery.trim().toLowerCase();
+      let list = getAllDrinks().filter(d => {
+        if (currentView === "official" && d.source !== "official") return false;
+        if (currentView === "community" && d.source !== "community") return false;
+        if (currentView === "favorites" && !favorites.has(d.id)) return false;
+        if (filterBase !== "全部" && d.base_type !== filterBase) return false;
+        if (filterCluster !== "全部" && d.cluster_label !== filterCluster) return false;
+        if (filterAbv !== "全部" && d.abv_level !== filterAbv) return false;
+        if (sortMode.startsWith("rx_only:")) {
+          const rxKey = sortMode.slice("rx_only:".length);
+          if (getReactionCount(d.id, rxKey) <= 0) return false;
+        } else if (sortMode === "has_comments") {
+          if (getCommentCount(d.id) <= 0) return false;
+        }
+        if (q) {
+          const hay = [
+            d.name, d.base_type, d.base_item, d.mixer,
+            d.cluster_label, d.vibe_note, d.tip, d.author_name || "",
+            ...(d.tags || [])
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sortMode === "popular") {
+        list.sort((a, b) => getPositiveScore(b.id) - getPositiveScore(a.id) || getCommentCount(b.id) - getCommentCount(a.id));
+      } else if (sortMode === "comments_desc") {
+        list.sort((a, b) => getCommentCount(b.id) - getCommentCount(a.id) || getPositiveScore(b.id) - getPositiveScore(a.id));
+      } else if (sortMode.startsWith("rx_only:")) {
+        const rxKey = sortMode.slice("rx_only:".length);
+        list.sort((a, b) => getReactionCount(b.id, rxKey) - getReactionCount(a.id, rxKey) || getPositiveScore(b.id) - getPositiveScore(a.id) || getCommentCount(b.id) - getCommentCount(a.id));
+      } else if (sortMode === "has_comments") {
+        list.sort((a, b) => getCommentCount(b.id) - getCommentCount(a.id) || getPositiveScore(b.id) - getPositiveScore(a.id));
+      } else if (sortMode === "abv_asc") {
+        list.sort((a, b) => (a.est_abv ?? 99) - (b.est_abv ?? 99));
+      } else if (sortMode === "abv_desc") {
+        list.sort((a, b) => (b.est_abv ?? -1) - (a.est_abv ?? -1));
+      }
+      return list;
+    }
+
+    function buildFilterButtons() {
+      const baseOptions = ["全部", "伏特加", "琴酒", "威士忌", "燒酒", "利口酒"];
+      const clusterOptions = ["全部", "氣泡爽口派", "茶感清爽派", "甜甜微醺派", "順口不氣泡派"];
+      const abvOptions = [
+        { val: "全部", label: "全部" },
+        { val: "輕微醺", label: "輕微醺 ≤5%" },
+        { val: "剛剛好", label: "剛剛好 5–8%" },
+        { val: "偏有感", label: "偏有感 >8%" }
+      ];
+
+      renderPillRow("baseFilterRow", "基酒", baseOptions.map(v => ({ val: v, label: v })), "", () => filterBase, v => { filterBase = v; });
+      renderPillRow("clusterFilterRow", "口感派別", clusterOptions.map(v => ({ val: v, label: v })), "cluster-pill", () => filterCluster, v => { filterCluster = v; });
+      renderPillRow("abvFilterRow", "微醺程度", abvOptions, "abv-pill", () => filterAbv, v => { filterAbv = v; });
+    }
+
+    function renderPillRow(rowId, labelText, items, extraClass, getVal, setVal) {
+      const row = document.getElementById(rowId);
+      row.innerHTML = `<span class="filter-label">${esc(labelText)}</span>`;
+      items.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pill ${extraClass} ${getVal() === item.val ? "active" : ""}`;
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => {
+          setVal(item.val);
+          row.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          renderGrid();
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const list = getFilteredDrinks();
+      const total = getAllDrinks().length;
+      const commText = customDrinks.length > 0 ? `・網友 ${customDrinks.length}` : "";
+      const sourceNote = total > 0 ? `（官方 ${officialDrinks.length}${commText}）` : "";
+      countText.textContent = `顯示 ${list.length} / 共 ${total} 杯${sourceNote}`;
+      drinksGrid.innerHTML = "";
+
+      if (list.length === 0) {
+        const isTagFilter = sortMode.startsWith("rx_only:") || sortMode === "has_comments";
+        let msg = "找不到符合篩選條件的調酒，試試放寬條件或換個關鍵字。";
+        if (isTagFilter) {
+          const targetName = sortMode.startsWith("rx_only:")
+            ? `「${getReactionLabel(sortMode.slice("rx_only:".length))}」`
+            : "試喝心得";
+          msg = `目前還沒有任何酒單有${targetName}標記，點進卡片「💬 心得」就能當第一位！`;
+        } else if (currentView === "community" && customDrinks.length === 0) {
+          msg = "目前還沒有網友特調，點右上角「＋ 投稿我的特調」來當第一位吧！";
+        } else if (currentView === "favorites") {
+          msg = "還沒有收藏任何酒單，點卡片左下角「♡ 收藏」就能收進這裡。";
+        }
+        drinksGrid.innerHTML = `
+          <div class="state-box">
+            ${esc(msg)}
+            ${isTagFilter ? `<div style="margin-top:12px;"><button type="button" class="btn-outline" id="resetSortBtn">回到預設排序</button></div>` : ""}
+          </div>
+        `;
+        const resetSortBtn = document.getElementById("resetSortBtn");
+        if (resetSortBtn) {
+          resetSortBtn.addEventListener("click", () => {
+            sortMode = "default";
+            sortSelect.value = "default";
+            renderGrid();
+          });
+        }
+        return;
+      }
+
+      const activeRxFilter = sortMode.startsWith("rx_only:") ? sortMode.slice("rx_only:".length) : null;
+      const orderedReactions = activeRxFilter
+        ? [...ALL_REACTIONS].sort((a, b) => (b.key === activeRxFilter ? 1 : 0) - (a.key === activeRxFilter ? 1 : 0))
+        : ALL_REACTIONS;
+
+      list.forEach(d => {
+        const card = document.createElement("article");
+        card.className = "flip-card";
+        card.dataset.id = d.id;
+
+        const isFav = favorites.has(d.id);
+        const rxBadges = [];
+        orderedReactions.forEach(rx => {
+          const cnt = getReactionCount(d.id, rx.key);
+          if (cnt > 0) {
+            const isPos = REACTIONS_POS.some(p => p.key === rx.key);
+            rxBadges.push(`<span class="mini-rx ${isPos ? "pos" : "warn"}">${esc(rx.label)} · ${cnt}</span>`);
+          }
+        });
+        const cCount = getCommentCount(d.id);
+        const simList = Array.isArray(d.similar) && d.similar.length > 0 ? d.similar : findSimilarForFlavors(d.flavors, d.id);
+
+        const barsHtml = FLAVOR_KEYS.map(k => {
+          const val = Number(d.flavors?.[k] ?? 1);
+          const pct = Math.max(0, Math.min(100, (val / 5) * 100));
+          return `
+            <div class="f-row">
+              <span>${FLAVOR_LABELS[k]}</span>
+              <div class="f-track"><div class="f-fill ${FLAVOR_BAR_CLASS[k]}" style="width:${pct}%"></div></div>
+              <span>${val}</span>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div>
+                <div class="tag-row">
+                  <span class="badge ${d.source === "community" ? "badge-community" : "badge-official"}">${d.source === "community" ? "網友特調" : "官方基本款"}</span>
+                  <span class="badge badge-cluster">${esc(d.cluster_label || "順口不氣泡派")}</span>
+                  <span class="badge badge-abv">${esc(d.abv_level)} ~${esc(d.est_abv)}%</span>
+                </div>
+                <div class="drink-name">${esc(d.name)}</div>
+                <div class="drink-combo">
+                  <div class="recipe-main">
+                    <span class="recipe-pair">${esc(d.base_item || d.base_type)} ＋ ${esc(d.mixer)}</span>
+                    <span class="recipe-ratio">${esc(d.ratio)}</span>
+                  </div>
+                  <div class="recipe-meta">冰塊：${esc(d.ice || "冰塊")}</div>
+                </div>
+                <p class="drink-vibe">${esc(d.vibe_note || "點擊翻面看口感條與相似推薦")}</p>
+                ${d.source === "community" ? `<div class="drink-author">by ${esc(d.author_name || "匿名調酒師")}</div>` : ""}
+                ${rxBadges.length ? `<div class="mini-reactions">${rxBadges.slice(0, 3).join("")}</div>` : ""}
+              </div>
+              <div class="card-footer">
+                <div class="card-btn-group">
+                  <button type="button" class="icon-btn ${isFav ? "fav-active" : ""}" data-act="fav">${isFav ? "♥ 已收藏" : "♡ 收藏"}</button>
+                  <button type="button" class="icon-btn" data-act="detail">💬 心得${cCount ? ` (${cCount})` : ""}</button>
+                </div>
+                <span class="flip-hint">翻面 →</span>
+              </div>
+            </div>
+
+            <div class="flip-card-back">
+              <div>
+                <div class="back-title">
+                  <span>${esc(d.name)}</span>
+                  <span class="badge badge-abv">約 ${esc(d.est_abv)}%</span>
+                </div>
+                <div class="recipe-line" style="margin-top:8px;">
+                  <div class="recipe-main">
+                    <span class="recipe-pair">${esc(d.base_item || d.base_type)}（~${esc(d.base_abv)}%）＋ ${esc(d.mixer)}</span>
+                    <span class="recipe-ratio">${esc(d.ratio)}</span>
+                  </div>
+                  <div class="recipe-meta">比例（酒 : 飲料）｜冰塊：${esc(d.ice || "冰塊")}</div>
+                </div>
+              </div>
+              <div class="flavor-bars">${barsHtml}</div>
+              ${d.tip ? `<div class="tip-box"><strong>小提醒：</strong>${esc(d.tip)}</div>` : ""}
+              <div class="sim-wrap">
+                <span class="sim-label">✨ 喝這杯也喜歡（點一下跳轉）：</span>
+                ${simList.slice(0, 4).map(s => `<button type="button" class="sim-chip" data-sim="${esc(s.id)}">${esc(s.name)}</button>`).join("")}
+              </div>
+              <div class="card-footer" style="margin-top:auto;">
+                <button type="button" class="icon-btn" data-act="detail">💬 投票與心得</button>
+                <span class="flip-hint">← 回正面</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => card.classList.toggle("flipped"));
+
+        card.querySelector('[data-act="fav"]').addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (favorites.has(d.id)) {
+            favorites.delete(d.id);
+            showToast("已從收藏移除");
+          } else {
+            favorites.add(d.id);
+            showToast("已收進「我的收藏」");
+          }
+          saveJson(LS_FAVS, Array.from(favorites));
+          renderGrid();
+        });
+
+        card.querySelectorAll('[data-act="detail"]').forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openDetailModal(d.id);
+          });
+        });
+
+        card.querySelectorAll("[data-sim]").forEach(chip => {
+          chip.addEventListener("click", (e) => {
+            e.stopPropagation();
+            jumpToDrink(chip.dataset.sim);
+          });
+        });
+
+        drinksGrid.appendChild(card);
+      });
+    }
+
+    function jumpToDrink(targetId) {
+      let el = drinksGrid.querySelector(`.flip-card[data-id="${CSS.escape(targetId)}"]`);
+      if (!el) {
+        currentView = "all";
+        filterBase = "全部";
+        filterCluster = "全部";
+        filterAbv = "全部";
+        sortMode = "default";
+        sortSelect.value = "default";
+        searchQuery = "";
+        searchInput.value = "";
+        document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.view === "all"));
+        buildFilterButtons();
+        renderGrid();
+        el = drinksGrid.querySelector(`.flip-card[data-id="${CSS.escape(targetId)}"]`);
+      }
+      if (!el) return;
+      el.classList.remove("flipped");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.remove("pulse");
+      void el.offsetWidth;
+      el.classList.add("pulse");
+    }
+
+    function openDetailModal(drinkId) {
+      const d = getAllDrinks().find(x => x.id === drinkId);
+      if (!d) return;
+      activeDetailId = drinkId;
+
+      document.getElementById("dTags").innerHTML = `
+        <span class="badge ${d.source === "community" ? "badge-community" : "badge-official"}">${d.source === "community" ? "網友特調" : "官方基本款"}</span>
+        <span class="badge badge-cluster">${esc(d.cluster_label)}</span>
+        <span class="badge badge-abv">${esc(d.abv_level)} ~${esc(d.est_abv)}%</span>
+      `;
+      document.getElementById("dTitle").textContent = d.name;
+      document.getElementById("dRecipe").innerHTML = `
+        <div class="recipe-main">
+          <span class="recipe-pair">${esc(d.base_item || d.base_type)}（~${esc(d.base_abv)}%）＋ ${esc(d.mixer)}</span>
+          <span class="recipe-ratio">${esc(d.ratio)}</span>
+        </div>
+        <div class="recipe-meta">
+          比例（酒 : 飲料）｜冰塊：${esc(d.ice || "冰塊")}
+          ${d.source === "community" ? `｜投稿人：${esc(d.author_name || "匿名調酒師")}` : ""}
+        </div>
+      `;
+      document.getElementById("dVibe").textContent = d.vibe_note || "暫無描述。";
+      const dTip = document.getElementById("dTip");
+      if (d.tip) {
+        dTip.style.display = "block";
+        dTip.innerHTML = `<strong>小提醒：</strong>${esc(d.tip)}`;
+      } else {
+        dTip.style.display = "none";
+      }
+
+      document.getElementById("dDeleteDrinkBtn").style.display = d.source === "community" ? "inline-block" : "none";
+      renderDetailReactions(drinkId);
+      renderDetailComments(drinkId);
+      detailModal.classList.add("open");
+    }
+
+    function renderDetailReactions(drinkId) {
+      const renderGroup = (elId, list, cls) => {
+        const box = document.getElementById(elId);
+        box.innerHTML = "";
+        list.forEach(rx => {
+          const active = getReactionState(drinkId, rx.key);
+          const cnt = getReactionCount(drinkId, rx.key);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `rx-btn ${cls} ${active ? "active" : ""}`;
+          btn.textContent = cnt > 0 ? `${rx.label} · ${cnt}` : rx.label;
+          btn.addEventListener("click", () => {
+            if (!reactionsMap[drinkId]) reactionsMap[drinkId] = {};
+            reactionsMap[drinkId][rx.key] = !active;
+            saveJson(LS_REACTIONS, reactionsMap);
+            renderDetailReactions(drinkId);
+            renderGrid();
+          });
+          box.appendChild(btn);
+        });
+      };
+      renderGroup("dRxPos", REACTIONS_POS, "pos");
+      renderGroup("dRxWarn", REACTIONS_WARN, "warn");
+    }
+
+    function renderDetailComments(drinkId) {
+      const list = commentsMap[drinkId] || [];
+      document.getElementById("dCommentCount").textContent = list.length > 0 ? `（${list.length}）` : "";
+      const box = document.getElementById("dCommentList");
+      box.innerHTML = "";
+      if (list.length === 0) {
+        box.innerHTML = `<div style="font-size:0.82rem; color:var(--muted); padding:8px 0;">還沒有人留言，來寫第一則試喝心得或微調建議吧！</div>`;
+        return;
+      }
+      list.forEach(c => {
+        const item = document.createElement("div");
+        item.className = "comment-item";
+        item.innerHTML = `
+          <div class="comment-meta">
+            <span><strong>${esc(c.author || "匿名酒友")}</strong>・${esc(c.createdAt)}</span>
+            <button type="button" class="link-del" data-cid="${esc(c.id)}">刪除</button>
+          </div>
+          ${c.tweak ? `<div class="tweak-pill">微調：${esc(c.tweak)}</div>` : ""}
+          <div>${esc(c.content)}</div>
+        `;
+        item.querySelector(".link-del").addEventListener("click", () => {
+          commentsMap[drinkId] = (commentsMap[drinkId] || []).filter(x => x.id !== c.id);
+          saveJson(LS_COMMENTS, commentsMap);
+          renderDetailComments(drinkId);
+          renderGrid();
+        });
+        box.appendChild(item);
+      });
+    }
+
+    document.getElementById("commentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!activeDetailId) return;
+      const content = document.getElementById("cContent").value.trim();
+      if (!content) return;
+      const author = document.getElementById("cAuthor").value.trim() || "匿名酒友";
+      const tweak = document.getElementById("cTweak").value.trim();
+      const now = new Date();
+      const createdAt = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      if (!commentsMap[activeDetailId]) commentsMap[activeDetailId] = [];
+      commentsMap[activeDetailId].unshift({
+        id: String(Date.now()),
+        author,
+        tweak,
+        content,
+        createdAt
+      });
+      saveJson(LS_COMMENTS, commentsMap);
+      e.target.reset();
+      renderDetailComments(activeDetailId);
+      renderGrid();
+      showToast("心得已送出");
+    });
+
+    document.getElementById("dDeleteDrinkBtn").addEventListener("click", () => {
+      if (!activeDetailId) return;
+      const target = customDrinks.find(x => x.id === activeDetailId);
+      if (!target) return;
+      if (!confirm(`確定要刪除「${target.name}」嗎？`)) return;
+      customDrinks = customDrinks.filter(x => x.id !== activeDetailId);
+      favorites.delete(activeDetailId);
+      saveJson(LS_CUSTOM, customDrinks);
+      saveJson(LS_FAVS, Array.from(favorites));
+      detailModal.classList.remove("open");
+      renderGrid();
+      showToast("已刪除自創投稿");
+    });
+
+    // Submit form helpers
+    function updateSubmitPreview() {
+      const baseAbv = parseFloat(document.getElementById("sBaseAbv").value) || 0;
+      const mixerAbv = parseFloat(document.getElementById("sMixerAbv").value) || 0;
+      const ratioObj = parseRatio(document.getElementById("sRatio").value);
+      const preview = document.getElementById("abvPreview");
+      if (!ratioObj) {
+        preview.textContent = "比例格式請填如 1:3 或 1:4（酒 : 飲料）";
+        return;
+      }
+      const abv = calcAbv(baseAbv, mixerAbv, ratioObj);
+      preview.textContent = `預估酒精度：約 ${abv}%（${getAbvLevel(abv)}・未計融水）`;
+    }
+
+    document.getElementById("sBaseType").addEventListener("change", (e) => {
+      const def = DEFAULT_BASE_ABV[e.target.value];
+      if (def !== undefined) document.getElementById("sBaseAbv").value = def;
+      updateSubmitPreview();
+    });
+    ["sBaseAbv", "sMixerAbv", "sRatio"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        pendingDupBypass = false;
+        document.getElementById("dupWarn").classList.remove("open");
+        document.getElementById("confirmSubmitBtn").textContent = "發布到我的特調";
+        updateSubmitPreview();
+      });
+    });
+    FLAVOR_KEYS.forEach(k => {
+      const el = document.getElementById(`s_${k}`);
+      el.addEventListener("input", () => {
+        document.getElementById(`v_${k}`).textContent = el.value;
+        pendingDupBypass = false;
+        document.getElementById("dupWarn").classList.remove("open");
+        document.getElementById("confirmSubmitBtn").textContent = "發布到我的特調";
+      });
+    });
+
+    document.getElementById("submitForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("sName").value.trim();
+      const author_name = document.getElementById("sAuthor").value.trim() || "匿名調酒師";
+      const base_type = document.getElementById("sBaseType").value;
+      const base_item = document.getElementById("sBaseItem").value.trim() || base_type;
+      const base_abv = parseFloat(document.getElementById("sBaseAbv").value) || 0;
+      const mixer = document.getElementById("sMixer").value.trim();
+      const mixer_abv = parseFloat(document.getElementById("sMixerAbv").value) || 0;
+      const ratioObj = parseRatio(document.getElementById("sRatio").value);
+      if (!ratioObj) {
+        alert("比例格式請輸入例如 1:3 或 1:4");
+        return;
+      }
+      const ice = document.getElementById("sIce").value.trim() || "冰塊";
+      const flavors = {};
+      FLAVOR_KEYS.forEach(k => { flavors[k] = parseInt(document.getElementById(`s_${k}`).value, 10); });
+
+      // ML 相似度防重複溫柔提醒
+      const all = getAllDrinks();
+      if (!pendingDupBypass && all.length > 0) {
+        const stats = getScalerStats(all);
+        const topMatch = all
+          .map(d => ({ d, score: computeCosineSim(flavors, d.flavors, stats) }))
+          .sort((a, b) => b.score - a.score)[0];
+        if (topMatch && topMatch.score >= 0.9 && topMatch.d.base_type === base_type) {
+          const dupWarn = document.getElementById("dupWarn");
+          dupWarn.textContent = `小提醒：你的口感分布跟站上的「${topMatch.d.name}」（同為${base_type}）很接近（餘弦相似度 ${Math.round(topMatch.score * 100)}%）。確認要取新名字發布，請再按一次「確認仍要發布」。`;
+          dupWarn.classList.add("open");
+          document.getElementById("confirmSubmitBtn").textContent = "確認仍要發布";
+          pendingDupBypass = true;
+          return;
+        }
+      }
+
+      const est_abv = calcAbv(base_abv, mixer_abv, ratioObj);
+      const newDrink = {
+        id: `c_${Date.now()}`,
+        name,
+        author_name,
+        base_type,
+        base_item,
+        base_abv,
+        mixer,
+        mixer_abv,
+        ratio: ratioObj.text,
+        ratio_alcohol: ratioObj.ra,
+        ratio_mixer: ratioObj.rm,
+        est_abv,
+        abv_level: getAbvLevel(est_abv),
+        ice,
+        flavors,
+        tags: [base_type, "網友投稿"],
+        cluster_id: -1,
+        cluster_label: assignClusterLabel(flavors),
+        vibe_note: document.getElementById("sVibe").value.trim() || `${base_item}配${mixer}的網友特調`,
+        tip: document.getElementById("sTip").value.trim()
+      };
+
+      customDrinks.unshift(newDrink);
+      saveJson(LS_CUSTOM, customDrinks);
+
+      e.target.reset();
+      FLAVOR_KEYS.forEach(k => { document.getElementById(`v_${k}`).textContent = document.getElementById(`s_${k}`).value; });
+      pendingDupBypass = false;
+      document.getElementById("dupWarn").classList.remove("open");
+      document.getElementById("confirmSubmitBtn").textContent = "發布到我的特調";
+      updateSubmitPreview();
+      submitModal.classList.remove("open");
+
+      currentView = "community";
+      document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.view === "community"));
+      renderGrid();
+      showToast(`已發布「${name}」（本機暫存）`);
+    });
+
+    // Global events
+    document.querySelectorAll(".nav-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        currentView = tab.dataset.view;
+        document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderGrid();
+      });
+    });
+
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      renderGrid();
+    });
+    sortSelect.addEventListener("change", () => {
+      sortMode = sortSelect.value;
+      renderGrid();
+    });
+
+    document.getElementById("drawBtn").addEventListener("click", () => {
+      const pool = getFilteredDrinks();
+      const source = pool.length ? pool : getAllDrinks();
+      if (!source.length) return;
+      const pick = source[Math.floor(Math.random() * source.length)];
+      lastDrawnId = pick.id;
+      drawInfo.innerHTML = `
+        <strong>今晚試試：${esc(pick.name)}（${esc(pick.base_item || pick.base_type)} × ${esc(pick.mixer)}）</strong>
+        <span>比例 ${esc(pick.ratio)}・預估約 ${esc(pick.est_abv)}%（${esc(pick.abv_level)}）・${esc(pick.cluster_label)}</span>
+      `;
+      drawResult.classList.add("open");
+    });
+    document.getElementById("drawOpenBtn").addEventListener("click", () => {
+      if (lastDrawnId) openDetailModal(lastDrawnId);
+    });
+
+    document.getElementById("openSubmitBtn").addEventListener("click", () => {
+      updateSubmitPreview();
+      submitModal.classList.add("open");
+    });
+    document.getElementById("closeSubmitBtn").addEventListener("click", () => submitModal.classList.remove("open"));
+    document.getElementById("cancelSubmitBtn").addEventListener("click", () => submitModal.classList.remove("open"));
+    submitModal.addEventListener("click", (e) => { if (e.target === submitModal) submitModal.classList.remove("open"); });
+
+    document.getElementById("closeDetailBtn").addEventListener("click", () => detailModal.classList.remove("open"));
+    detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.classList.remove("open"); });
+
+    // Load drinks.json
+    async function init() {
+      buildFilterButtons();
+      try {
+        const res = await fetch("./drinks.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        officialDrinks = await res.json();
+        renderGrid();
+      } catch (err) {
+        console.error(err);
+        countText.textContent = "無法讀取 drinks.json";
+        drinksGrid.innerHTML = `
+          <div class="state-box">
+            <strong>找不到或無法載入 drinks.json</strong><br />
+            如果直接雙擊打開 HTML 檔會被瀏覽器擋住讀取。<br />
+            請改點 VS Code 右下角的 <strong>「Go Live」</strong> 預覽，或在終端機（cvs-drinks 內）執行：
+            <br /><code>python3 -m http.server 8000</code><br />
+            再用瀏覽器打開 <code>http://localhost:8000</code>。
+          </div>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
