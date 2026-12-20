@@ -4,13 +4,13 @@
   <link rel="icon" href="data:," />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CVS BAR｜超商微醺實驗室</title>
+  <title>CVS BAR｜我的超商試喝筆記</title>
   <style>
     :root {
       --bg: #f5f2eb; --card-bg: #fffdf9; --surface: #ece7dc; --ink: #23303d; --ink-soft: #435364;
       --amber: #c46d34; --amber-soft: #f7eadc; --amber-dark: #8f4b1d; --tea: #2f5e45; --tea-soft: #e4efe8;
       --muted: #6f655b; --border: #dfd7ca; --shadow: 0 10px 26px rgba(35,48,61,0.08);
-      --danger: #a84848; --danger-soft: #f7e6e6;
+      --seal: #a84848; --seal-soft: #f7e6e6; --navy-soft: #e5ebf3; --navy-ink: #2b4c7e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; padding-bottom: 64px; }
@@ -20,24 +20,25 @@
     .brand { font-size: 1.28rem; font-weight: 800; letter-spacing: 0.08em; color: var(--ink); }
     .brand-sub { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; }
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .proto-badge { font-size: 0.72rem; background: var(--amber-soft); color: var(--amber-dark); padding: 4px 10px; border-radius: 999px; border: 1px solid #e7cbb0; }
 
     .btn-primary { background: var(--ink); color: #fffdf9; border: none; padding: 9px 16px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; font-family: inherit; cursor: pointer; transition: opacity .2s, transform .15s; }
     .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
-    .btn-amber { background: var(--amber); color: #fffdf9; border: none; padding: 9px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; font-family: inherit; cursor: pointer; transition: opacity .2s, transform .15s; }
+    .btn-amber { background: var(--amber); color: #fffdf9; border: none; padding: 9px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; font-family: inherit; cursor: pointer; transition: opacity .2s, transform .15s; }
     .btn-amber:hover { opacity: .92; transform: translateY(-1px); }
-    .btn-outline { background: var(--card-bg); color: var(--ink); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-family: inherit; cursor: pointer; transition: background .15s, border-color .15s; }
+    .btn-outline { background: var(--card-bg); color: var(--ink); border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; font-family: inherit; cursor: pointer; transition: background .15s, border-color .15s; }
     .btn-outline:hover { background: var(--surface); border-color: #c9beae; }
+    .btn-danger-outline { background: var(--card-bg); color: var(--seal); border: 1px solid #e4c2c2; padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-family: inherit; cursor: pointer; transition: background .15s; }
+    .btn-danger-outline:hover { background: var(--seal-soft); }
 
     .nav-wrap { max-width: 1080px; margin: 0 auto 18px; padding: 0 18px; }
-    .nav-tabs { display: inline-flex; background: var(--surface); padding: 4px; border-radius: 999px; gap: 4px; flex-wrap: wrap; }
-    .nav-tab { border: none; background: transparent; color: var(--muted); padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 0.88rem; cursor: pointer; transition: all .18s; }
+    .nav-tabs { display: inline-flex; background: var(--surface); padding: 4px; border-radius: 999px; gap: 3px; flex-wrap: wrap; }
+    .nav-tab { border: none; background: transparent; color: var(--muted); padding: 8px 15px; border-radius: 999px; font-family: inherit; font-size: 0.86rem; cursor: pointer; transition: all .18s; }
     .nav-tab.active { background: var(--card-bg); color: var(--ink); font-weight: 700; box-shadow: 0 2px 8px rgba(35,48,61,0.08); }
 
     .hero { max-width: 1080px; margin: 0 auto 18px; padding: 0 18px; }
     .hero-card { background: linear-gradient(135deg,#23303d 0%,#314354 68%,#4d3b32 100%); color: #fffdf9; border-radius: 22px; padding: 24px 22px; box-shadow: var(--shadow); }
-    .hero-card h1 { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; letter-spacing: .03em; }
-    .hero-card p { font-size: 0.88rem; color: #dce3ea; margin-bottom: 16px; max-width: 640px; }
+    .hero-card h1 { font-size: 1.42rem; font-weight: 800; margin-bottom: 6px; letter-spacing: .03em; }
+    .hero-card p { font-size: 0.88rem; color: #dce3ea; margin-bottom: 16px; max-width: 660px; }
     .hero-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .search-input { flex: 1 1 260px; padding: 11px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,253,249,.96); color: var(--ink); font-family: inherit; font-size: 0.92rem; outline: none; }
     .search-input:focus { box-shadow: 0 0 0 3px rgba(196,109,52,.35); }
@@ -52,6 +53,7 @@
     .pill { background: var(--card-bg); border: 1px solid var(--border); color: var(--ink-soft); padding: 5px 13px; border-radius: 999px; font-size: 0.82rem; font-family: inherit; cursor: pointer; transition: all .15s; }
     .pill:hover { background: var(--surface); color: var(--ink); }
     .pill.active { background: var(--ink); color: #fffdf9; border-color: var(--ink); font-weight: 600; }
+    .pill.status-pill.active { background: var(--navy-ink); border-color: var(--navy-ink); }
     .pill.cluster-pill.active { background: var(--tea); border-color: var(--tea); }
     .pill.abv-pill.active { background: var(--amber); border-color: var(--amber); }
 
@@ -60,7 +62,8 @@
     .sort-select { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-bg); font-family: inherit; font-size: 0.82rem; color: var(--ink); outline: none; }
 
     .grid { max-width: 1080px; margin: 0 auto; padding: 0 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
-    .flip-card { background: transparent; height: 460px; perspective: 1100px; cursor: pointer; border-radius: 20px; }
+    .flip-card { background: transparent; height: 495px; perspective: 1100px; cursor: pointer; border-radius: 20px; }
+    .flip-card.archived .flip-card-front { opacity: 0.78; background: #f3efe8; }
     .flip-card.pulse .flip-card-front, .flip-card.pulse .flip-card-back { animation: pulseRing 1.3s ease-out 2; }
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(196,109,52,.55); border-color: var(--amber); }
@@ -69,37 +72,57 @@
     }
     .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform .58s cubic-bezier(.23,1,.32,1); transform-style: preserve-3d; }
     .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
-    .flip-card-front, .flip-card-back { position: absolute; inset: 0; backface-visibility: hidden; background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+    .flip-card-front, .flip-card-back { position: absolute; inset: 0; backface-visibility: hidden; background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
     .flip-card-back { transform: rotateY(180deg); background: #faf6ef; padding: 16px 18px; gap: 8px; }
 
-    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; align-items: center; }
-    .badge { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; align-items: center; }
+    .badge { font-size: 0.71rem; padding: 2px 9px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
     .badge-official { background: var(--surface); color: var(--ink-soft); }
-    .badge-community { background: #e3eaf4; color: #2b4c7e; }
+    .badge-custom { background: var(--navy-soft); color: var(--navy-ink); }
     .badge-cluster { background: var(--tea-soft); color: var(--tea); }
     .badge-abv { background: var(--amber-soft); color: var(--amber-dark); font-variant-numeric: tabular-nums; }
+    .badge-status-wishlist { background: #fdf1da; color: #8c5a12; border: 1px solid #ebd09b; }
+    .badge-status-tried { background: var(--tea-soft); color: var(--tea); border: 1px solid #b9d7c5; }
+    .badge-status-archived { background: #e8e4de; color: #756d63; border: 1px solid #d1cac0; }
 
-    .drink-name { font-size: 1.24rem; font-weight: 800; margin-bottom: 5px; color: var(--ink); }
-    .drink-combo, .recipe-line { background: #fff5e8; border: 1px solid #ecc9a4; border-left: 4px solid var(--amber); border-radius: 12px; padding: 10px 12px; }
-    .drink-combo { margin: 6px 0 10px; }
+    .drink-name { font-size: 1.22rem; font-weight: 800; margin-bottom: 3px; color: var(--ink); }
+    .drink-vibe { font-size: 0.82rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
+    .card-front-body { display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .materials-box { background: #f7f3ec; border: 1px solid #e5ddd0; border-radius: 12px; padding: 9px 11px; }
+    .sec-mini-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
+    .mat-list { display: grid; gap: 4px; list-style: none; }
+    .mat-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.85rem; color: var(--ink); font-weight: 600; line-height: 1.3; }
+    .mat-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .mat-kind { font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .mat-kind.alc { background: var(--ink); color: #fffdf9; }
+    .mat-kind.mix { background: var(--tea-soft); color: var(--tea); }
+    .mat-kind.ice { background: var(--surface); color: var(--ink-soft); }
+    .mat-abv { font-size: 0.74rem; color: var(--muted); font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .drink-combo, .recipe-line { background: #fff5e8; border: 1px solid #ecc9a4; border-left: 4px solid var(--amber); border-radius: 12px; padding: 9px 12px; }
     .recipe-line { margin-bottom: 0; }
     .recipe-main { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .recipe-pair { font-size: 1rem; font-weight: 800; color: var(--ink); line-height: 1.35; }
-    .recipe-ratio { background: var(--amber); color: #fffdf9; font-size: 0.96rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
-    .recipe-meta { margin-top: 4px; font-size: 0.8rem; color: var(--amber-dark); font-weight: 600; }
-    .drink-vibe { font-size: 0.85rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .drink-author { font-size: 0.74rem; color: #82786d; margin-top: 6px; }
+    .recipe-pair { font-size: 0.93rem; font-weight: 800; color: var(--ink); line-height: 1.35; }
+    .recipe-ratio { background: var(--amber); color: #fffdf9; font-size: 0.93rem; font-weight: 800; padding: 2px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .ratio-bar { display: flex; height: 9px; border-radius: 999px; overflow: hidden; background: #eed8bf; margin: 6px 0 5px; }
+    .ratio-seg-alc { background: var(--ink); height: 100%; }
+    .ratio-seg-mix { background: var(--amber); height: 100%; }
+    .recipe-legend { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--ink-soft); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .recipe-meta { margin-top: 4px; font-size: 0.76rem; color: var(--amber-dark); font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
 
-    .mini-reactions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-    .mini-rx { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--surface); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-    .mini-rx.pos { background: var(--tea-soft); color: var(--tea); }
-    .mini-rx.warn { background: var(--amber-soft); color: var(--amber-dark); }
+    .stamp-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .mini-stamp { font-size: 0.7rem; padding: 2px 8px; border-radius: 5px; font-weight: 700; letter-spacing: 0.04em; border: 1.5px solid; transform: rotate(-1deg); }
+    .mini-stamp.pos { color: var(--seal); border-color: #d48989; background: #fdf3f3; }
+    .mini-stamp.note { color: var(--amber-dark); border-color: #d9a777; background: #fdf4ea; }
+    .mini-stamp.skip { color: #6e665c; border-color: #b7afa5; background: #efece6; }
 
-    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 10px; border-top: 1px solid var(--surface); }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 10px; margin-top: 8px; border-top: 1px solid var(--surface); }
     .card-btn-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .icon-btn { background: var(--surface); border: 1px solid transparent; color: var(--ink); padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-family: inherit; cursor: pointer; transition: all .15s; }
+    .icon-btn { background: var(--surface); border: 1px solid transparent; color: var(--ink); padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-family: inherit; cursor: pointer; transition: all .15s; white-space: nowrap; }
     .icon-btn:hover { border-color: #c8bdb0; background: #e3dcd0; }
-    .icon-btn.fav-active { background: var(--danger-soft); color: var(--danger); border-color: #e4c2c2; }
+    .icon-btn.st-wishlist { background: #fdf1da; color: #8c5a12; border-color: #e6c68a; font-weight: 600; }
+    .icon-btn.st-tried { background: var(--tea-soft); color: var(--tea); border-color: #b4d4c1; font-weight: 600; }
+    .icon-btn.st-archived { background: #e6e1d9; color: #6c645a; border-color: #cbc4b9; }
     .flip-hint { font-size: 0.73rem; color: var(--muted); white-space: nowrap; }
 
     .back-title { font-size: 0.94rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
@@ -123,23 +146,33 @@
     .modal-backdrop.open { display: flex; }
     .modal { background: var(--card-bg); border-radius: 22px; padding: 24px 22px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 54px rgba(0,0,0,.22); }
     .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
-    .modal-head h2 { font-size: 1.25rem; font-weight: 800; }
+    .modal-head h2 { font-size: 1.24rem; font-weight: 800; }
     .close-btn { background: var(--surface); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; color: var(--ink); font-size: 1rem; flex-shrink: 0; }
     .modal-sub { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
 
     .section-title { font-size: 0.84rem; font-weight: 700; color: var(--ink); margin: 14px 0 8px; }
-    .rx-group { display: flex; flex-wrap: wrap; gap: 7px; }
-    .rx-btn { border: 1px solid var(--border); background: var(--card-bg); color: var(--ink-soft); padding: 6px 12px; border-radius: 999px; font-size: 0.81rem; font-family: inherit; cursor: pointer; transition: all .15s; font-variant-numeric: tabular-nums; }
-    .rx-btn:hover { background: var(--surface); }
-    .rx-btn.pos.active { background: var(--tea); color: #fff; border-color: var(--tea); font-weight: 600; }
-    .rx-btn.warn.active { background: var(--amber); color: #fff; border-color: var(--amber); font-weight: 600; }
+    .status-group { display: flex; flex-wrap: wrap; gap: 7px; }
+    .status-btn { border: 1px solid var(--border); background: var(--card-bg); color: var(--ink-soft); padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-family: inherit; cursor: pointer; transition: all .15s; }
+    .status-btn:hover { background: var(--surface); }
+    .status-btn.active[data-st=""] { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
+    .status-btn.active[data-st="wishlist"] { background: #c98622; color: #fff; border-color: #c98622; font-weight: 600; }
+    .status-btn.active[data-st="tried"] { background: var(--tea); color: #fff; border-color: var(--tea); font-weight: 600; }
+    .status-btn.active[data-st="archived"] { background: #787066; color: #fff; border-color: #787066; font-weight: 600; }
+
+    .stamp-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stamp-btn { border: 1.5px dashed #c8bfb2; background: var(--card-bg); color: var(--ink-soft); padding: 6px 13px; border-radius: 8px; font-size: 0.82rem; font-family: inherit; font-weight: 600; cursor: pointer; transition: all .15s; letter-spacing: 0.03em; }
+    .stamp-btn:hover { background: var(--surface); border-style: solid; }
+    .stamp-btn.pos.active { border-style: solid; border-color: var(--seal); background: var(--seal-soft); color: var(--seal); transform: rotate(-1.5deg); box-shadow: 0 2px 6px rgba(168,72,72,.14); }
+    .stamp-btn.note.active { border-style: solid; border-color: var(--amber); background: var(--amber-soft); color: var(--amber-dark); transform: rotate(1deg); box-shadow: 0 2px 6px rgba(196,109,52,.14); }
+    .stamp-btn.skip.active { border-style: solid; border-color: #7d756b; background: #e9e5de; color: #4d4740; }
 
     .comment-list { display: grid; gap: 9px; margin-bottom: 14px; }
     .comment-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 0.84rem; }
     .comment-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; gap: 6px; }
     .tweak-pill { display: inline-block; font-size: 0.73rem; background: var(--tea-soft); color: var(--tea); padding: 2px 8px; border-radius: 999px; margin-bottom: 4px; }
+    .link-btn { border: none; background: transparent; color: var(--ink-soft); font-size: 0.78rem; cursor: pointer; font-family: inherit; text-decoration: underline; }
     .link-del { border: none; background: transparent; color: #9e8a8a; font-size: 0.74rem; cursor: pointer; font-family: inherit; }
-    .link-del:hover { color: var(--danger); text-decoration: underline; }
+    .link-del:hover { color: var(--seal); text-decoration: underline; }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-group { margin-bottom: 10px; }
@@ -147,6 +180,8 @@
     .form-group label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-family: inherit; font-size: 0.88rem; color: var(--ink); outline: none; }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--amber); }
+    .check-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--ink-soft); cursor: pointer; user-select: none; margin-top: 2px; }
+    .check-inline input { width: auto; accent-color: var(--tea); }
 
     .abv-preview { background: var(--amber-soft); color: var(--amber-dark); padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
     .slider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; background: var(--bg); padding: 12px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
@@ -154,16 +189,28 @@
     .slider-item input[type="range"] { width: 100%; accent-color: var(--amber); padding: 0; }
     .dup-warn { display: none; background: var(--amber-soft); border: 1px solid #e3b991; color: var(--amber-dark); padding: 10px 12px; border-radius: 12px; font-size: 0.82rem; margin-bottom: 12px; }
     .dup-warn.open { display: block; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
 
-    footer { max-width: 1080px; margin: 42px auto 0; padding: 0 18px; font-size: 0.76rem; color: var(--muted); text-align: center; line-height: 1.7; }
+    .backup-summary { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 14px; }
+    .backup-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; background: #fffdf9; }
+    .backup-card h3 { font-size: 0.94rem; font-weight: 800; margin-bottom: 4px; }
+    .backup-card p { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+    .backup-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .import-mode-row { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 10px; }
+    .import-mode-row label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .import-msg { font-size: 0.8rem; margin-top: 8px; min-height: 18px; }
+    .import-msg.ok { color: var(--tea); font-weight: 600; }
+    .import-msg.err { color: var(--seal); font-weight: 600; }
+
+    footer { max-width: 1080px; margin: 42px auto 0; padding: 0 18px; font-size: 0.76rem; color: var(--muted); text-align: center; line-height: 1.75; }
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(18px); background: var(--ink); color: #fffdf9; padding: 9px 18px; border-radius: 999px; font-size: 0.84rem; opacity: 0; pointer-events: none; transition: opacity .22s, transform .22s; z-index: 200; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 560px) {
       .form-grid, .slider-grid { grid-template-columns: 1fr; }
-      .flip-card { height: 480px; }
-      .recipe-pair { font-size: 0.96rem; }
+      .flip-card { height: 515px; }
+      .recipe-pair { font-size: 0.91rem; }
+      .nav-tab { padding: 7px 12px; font-size: 0.83rem; }
     }
   </style>
 </head>
@@ -172,39 +219,43 @@
   <header>
     <div class="brand-wrap">
       <div class="brand">CVS BAR</div>
-      <div class="brand-sub">超商微醺實驗室・隨手搭酒單</div>
+      <div class="brand-sub">我的超商試喝筆記・個人隨手調酒單</div>
     </div>
     <div class="header-actions">
-      <span class="proto-badge" title="目前投稿、投票與心得先暫存在這台裝置的瀏覽器，之後接 Supabase 即可多人同步">本機試玩版</span>
-      <button class="btn-amber" id="openSubmitBtn">＋ 投稿我的特調</button>
+      <button class="btn-outline" id="openBackupBtn">⇄ 備份 / 還原</button>
+      <button class="btn-amber" id="openSubmitBtn">＋ 新增我的特調</button>
     </div>
   </header>
 
   <nav class="nav-wrap">
     <div class="nav-tabs">
       <button class="nav-tab active" data-view="all">全部酒單</button>
-      <button class="nav-tab" data-view="official">官方基本款</button>
-      <button class="nav-tab" data-view="community">網友特調</button>
-      <button class="nav-tab" data-view="favorites">我的收藏</button>
+      <button class="nav-tab" data-view="official">基本款</button>
+      <button class="nav-tab" data-view="custom">我的特調</button>
+      <button class="nav-tab" data-view="wishlist">想試試</button>
+      <button class="nav-tab" data-view="tried">已喝過</button>
     </div>
   </nav>
 
   <section class="hero">
     <div class="hero-card">
-      <h1>站在超商冰櫃前，不知道怎麼配？</h1>
-      <p>先選基酒或想要的口感派別，點卡片翻面看比例、6 維口感條與相似推薦；不設一星評分制，改用「推推＋客觀體感提醒」安心交流你的秘密菜單。</p>
+      <h1>站在超商冰櫃前，今天想喝什麼？</h1>
+      <p>自己記下試喝進度、蓋上個人口感印章，再把喝完的心得或微調配方存成 JSON 備份；點卡片翻面可看 6 維口感條與相似推薦。</p>
       <div class="hero-controls">
         <input type="search" id="searchInput" class="search-input" placeholder="搜尋酒名、基酒、飲料（例：養樂多、無糖綠、梅酒、Highball）..." />
-        <button class="btn-amber" id="drawBtn">🎲 30 秒隨機抽一杯</button>
+        <button class="btn-amber" id="drawBtn">🎲 隨機抽一杯</button>
       </div>
       <div class="draw-result" id="drawResult">
         <div class="draw-info" id="drawInfo"></div>
-        <button class="btn-outline" id="drawOpenBtn" style="border-color: rgba(255,255,255,0.4); background: #fffdf9;">看配方與心得</button>
+        <button class="btn-outline" id="drawOpenBtn" style="border-color: rgba(255,255,255,0.4); background: #fffdf9;">看配方與筆記</button>
       </div>
     </div>
   </section>
 
   <section class="filters">
+    <div class="filter-row" id="statusFilterRow">
+      <span class="filter-label">試喝狀態</span>
+    </div>
     <div class="filter-row" id="baseFilterRow">
       <span class="filter-label">基酒</span>
     </div>
@@ -218,23 +269,23 @@
 
   <div class="toolbar-meta">
     <span class="count-text" id="countText">載入酒單中...</span>
-    <select id="sortSelect" class="sort-select" aria-label="排序與標記篩選">
+    <select id="sortSelect" class="sort-select" aria-label="排序與印章篩選">
       <optgroup label="排序方式">
         <option value="default">排序：預設順序</option>
-        <option value="popular">排序：推推最多</option>
-        <option value="comments_desc">排序：試喝心得最多</option>
+        <option value="tried_first">排序：已喝過／有印章優先</option>
+        <option value="notes_desc">排序：筆記最多</option>
         <option value="abv_asc">排序：酒精度低 → 高</option>
         <option value="abv_desc">排序：酒精度高 → 低</option>
       </optgroup>
-      <optgroup label="只看有標記的酒單">
-        <option value="rx_only:repurchase">篩選：會回購</option>
-        <option value="rx_only:smooth">篩選：超順口</option>
-        <option value="rx_only:tried">篩選：已試喝</option>
-        <option value="rx_only:food_pair">篩選：配炸物很搭</option>
-        <option value="rx_only:sweet_warn">篩選：偏甜注意</option>
-        <option value="rx_only:strong_warn">篩選：酒感比想像重</option>
-        <option value="rx_only:more_ice">篩選：多點冰更好</option>
-        <option value="has_comments">篩選：已有試喝心得</option>
+      <optgroup label="只看蓋有印章的酒單">
+        <option value="stamp_only:favorite">印章：常喝愛款</option>
+        <option value="stamp_only:smooth">印章：超順口</option>
+        <option value="stamp_only:food_pair">印章：配炸物讚</option>
+        <option value="stamp_only:sweet">印章：偏甜</option>
+        <option value="stamp_only:strong">印章：酒感偏重</option>
+        <option value="stamp_only:more_ice">印章：多點冰</option>
+        <option value="stamp_only:not_for_me">印章：不合胃口</option>
+        <option value="has_notes">篩選：已有試喝筆記</option>
       </optgroup>
     </select>
   </div>
@@ -244,10 +295,10 @@
   <footer>
     預估酒精度為依常見酒款濃度的未計融水近似值（實際會隨品牌與冰塊融水略有差異）。<br />
     未滿 18 歲請勿飲酒，理性飲酒、酒後不開車。<br />
-    ※ 目前投稿、投票與試喝心得暫存於此瀏覽器（localStorage），串接 Supabase 後即可開放給大家跨裝置共用。
+    個人試喝狀態、印章、筆記與自訂配方僅儲存在此瀏覽器（localStorage），建議定期點右上角「⇄ 備份 / 還原」下載 JSON 檔保存。
   </footer>
 
-  <!-- 詳情／投票／試喝心得 Modal（無一星評分制） -->
+  <!-- 詳情／試喝狀態／標籤印章／個人筆記 Modal -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal">
       <div class="modal-head">
@@ -261,57 +312,57 @@
       <p style="font-size:0.86rem; color:var(--ink-soft); margin-bottom:8px;" id="dVibe"></p>
       <div class="tip-box" id="dTip" style="margin-bottom:10px;"></div>
 
-      <div class="section-title">推推區（表達喜歡）</div>
-      <div class="rx-group" id="dRxPos"></div>
+      <div class="section-title">試喝狀態</div>
+      <div class="status-group" id="dStatusGroup"></div>
 
-      <div class="section-title">體感提醒（客觀標記，幫下一位避雷）</div>
-      <div class="rx-group" id="dRxWarn"></div>
+      <div class="section-title">我的標籤印章（點一下蓋章／取消）</div>
+      <div class="stamp-group" id="dStampGroup"></div>
 
-      <div class="section-title">試喝心得 / 微調建議<span id="dCommentCount"></span></div>
-      <div class="comment-list" id="dCommentList"></div>
+      <div class="section-title">我的試喝筆記 / 微調紀錄<span id="dNoteCount"></span></div>
+      <div class="comment-list" id="dNoteList"></div>
 
-      <form id="commentForm">
+      <form id="noteForm">
         <div class="form-grid">
-          <div class="form-group">
-            <label>你的暱稱（選填）</label>
-            <input type="text" id="cAuthor" maxlength="16" placeholder="預設：匿名酒友" />
-          </div>
-          <div class="form-group">
-            <label>我有改配方（選填）</label>
-            <input type="text" id="cTweak" maxlength="40" placeholder="例：雪碧換一半氣泡水" />
+          <div class="form-group full">
+            <label>我有微調比例／換材料（選填）</label>
+            <input type="text" id="nTweak" maxlength="40" placeholder="例：雪碧換一半氣泡水、多加檸檬片" />
           </div>
           <div class="form-group full">
-            <label>喝起來感覺如何？</label>
-            <textarea id="cContent" rows="2" required maxlength="160" placeholder="分享真實口感或適合搭的超商宵夜（160 字內）..."></textarea>
+            <label>這次喝起來怎麼樣？</label>
+            <textarea id="nContent" rows="2" required maxlength="200" placeholder="記下真實口感、品牌差異或適合配的宵夜（200 字內）..."></textarea>
           </div>
         </div>
+        <label class="check-inline" id="nAutoTriedWrap" style="display:none;">
+          <input type="checkbox" id="nAutoTried" checked />
+          順便把這杯的狀態改成「已喝過」
+        </label>
         <div class="modal-actions" style="justify-content:space-between;">
-          <button type="button" class="link-del" id="dDeleteDrinkBtn" style="display:none;">刪除這杯自創投稿</button>
-          <button type="submit" class="btn-primary">送出心得</button>
+          <div id="dCustomActions" style="display:none; gap:10px; align-items:center;">
+            <button type="button" class="link-btn" id="dEditDrinkBtn">編輯配方</button>
+            <button type="button" class="link-del" id="dDeleteDrinkBtn">刪除這杯</button>
+          </div>
+          <button type="submit" class="btn-primary">儲存筆記</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 投稿自創特調 Modal -->
+  <!-- 新增 / 編輯我的特調 Modal -->
   <div class="modal-backdrop" id="submitModal">
     <div class="modal">
       <div class="modal-head">
         <div>
-          <h2>投稿我的超商特調</h2>
-          <p class="modal-sub" style="margin-bottom:0;">自己取一個好記又好笑的名字，幫大家整理下一杯秘密菜單！</p>
+          <h2 id="submitModalTitle">新增我的特調</h2>
+          <p class="modal-sub" id="submitModalSub" style="margin-bottom:0;">記下自己的隨手搭配方，方便下次直接照著拿。</p>
         </div>
         <button class="close-btn" id="closeSubmitBtn" aria-label="關閉">✕</button>
       </div>
       <form id="submitForm">
+        <input type="hidden" id="sEditId" value="" />
         <div class="form-grid">
-          <div class="form-group">
-            <label>自取酒名 *</label>
-            <input type="text" id="sName" required maxlength="24" placeholder="例：週五報復性特調" />
-          </div>
-          <div class="form-group">
-            <label>你的暱稱（選填）</label>
-            <input type="text" id="sAuthor" maxlength="16" placeholder="預設：匿名調酒師" />
+          <div class="form-group full">
+            <label>酒名 *</label>
+            <input type="text" id="sName" required maxlength="24" placeholder="例：週五解壓隨手調" />
           </div>
           <div class="form-group">
             <label>基酒分類 *</label>
@@ -344,14 +395,14 @@
             <input type="text" id="sRatio" required value="1:3" placeholder="例：1:3 或 1:4" />
           </div>
           <div class="form-group full">
-            <label>冰塊建議（選填）</label>
+            <label>冰塊／溫度建議（選填）</label>
             <input type="text" id="sIce" maxlength="20" value="冰塊" placeholder="例：大冰塊 / 冰鎮免冰" />
           </div>
         </div>
 
         <div class="abv-preview" id="abvPreview">預估酒精度：約 10.0%（偏有感・未計融水）</div>
 
-        <div class="section-title" style="margin-top:6px;">體感預估（用來幫你自動分群＋找相似）</div>
+        <div class="section-title" style="margin-top:6px;">口感預估（自動分群＋找相似）</div>
         <div class="slider-grid">
           <div class="slider-item"><label><span>甜度</span><span id="v_sweet">3</span></label><input type="range" id="s_sweet" min="1" max="5" value="3" /></div>
           <div class="slider-item"><label><span>酸度</span><span id="v_sour">2</span></label><input type="range" id="s_sour" min="1" max="5" value="2" /></div>
@@ -363,70 +414,105 @@
 
         <div class="form-group">
           <label>喝起來像什麼？（選填）</label>
-          <input type="text" id="sVibe" maxlength="80" placeholder="例：像夜市賣的升級版冰沙，喝太快容易微醺" />
+          <input type="text" id="sVibe" maxlength="80" placeholder="例：像夜市升級版飲料，喝太快容易微醺" />
         </div>
         <div class="form-group">
           <label>避雷／加分小提醒（選填）</label>
-          <input type="text" id="sTip" maxlength="80" placeholder="例：不要買太甜的飲料底，不然第二口會膩" />
+          <input type="text" id="sTip" maxlength="80" placeholder="例：別買太甜的飲料底，不然第二口會膩" />
         </div>
 
         <div class="dup-warn" id="dupWarn"></div>
 
         <div class="modal-actions">
           <button type="button" class="btn-outline" id="cancelSubmitBtn">取消</button>
-          <button type="submit" class="btn-amber" id="confirmSubmitBtn">發布到我的特調</button>
+          <button type="submit" class="btn-amber" id="confirmSubmitBtn">加入我的特調</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- 備份與還原 Modal -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal" style="max-width: 480px;">
+      <div class="modal-head">
+        <div>
+          <h2>個人紀錄備份 / 還原</h2>
+          <p class="modal-sub" style="margin-bottom:0;">在電腦和手機之間搬移紀錄，或定期存一份 JSON 防快取清除。</p>
+        </div>
+        <button class="close-btn" id="closeBackupBtn" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="backup-summary" id="backupSummary">讀取中...</div>
+
+      <div class="backup-card">
+        <h3>匯出備份檔</h3>
+        <p>下載完整 JSON 備份（日後可直接還原），或另存 CSV 方便丟回 Python / pandas 繼續練分析與 ML。</p>
+        <div class="backup-row">
+          <button type="button" class="btn-primary" id="exportJsonBtn">↓ 匯出 JSON 備份</button>
+          <button type="button" class="btn-outline" id="exportCsvBtn">↓ 匯出 CSV（分析用）</button>
+        </div>
+      </div>
+
+      <div class="backup-card">
+        <h3>從 JSON 備份匯入</h3>
+        <p>選擇之前下載的 <code>cvs-bar-backup-*.json</code> 檔案即可還原。</p>
+        <div class="import-mode-row">
+          <label><input type="radio" name="importMode" value="merge" checked /> 合併匯入（保留現有紀錄）</label>
+          <label><input type="radio" name="importMode" value="replace" /> 覆蓋還原（以備份檔為主）</label>
+        </div>
+        <div class="backup-row">
+          <button type="button" class="btn-amber" id="triggerImportBtn">↑ 選擇 JSON 檔案匯入</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+        </div>
+        <div class="import-msg" id="importMsg"></div>
+      </div>
+
+      <div class="modal-actions" style="justify-content:space-between; margin-top:16px;">
+        <button type="button" class="btn-danger-outline" id="clearAllDataBtn">清空全部本機紀錄</button>
+        <button type="button" class="btn-outline" id="doneBackupBtn">完成</button>
+      </div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const LS_CUSTOM = "cvsbar_custom_drinks_v1";
-    const LS_REACTIONS = "cvsbar_reactions_v1";
-    const LS_COMMENTS = "cvsbar_comments_v1";
-    const LS_FAVS = "cvsbar_favorites_v1";
+    const LS_KEY = "cvsbar_personal_v1";
+    const LEGACY_KEYS = {
+      custom: "cvsbar_custom_drinks_v1",
+      reactions: "cvsbar_reactions_v1",
+      comments: "cvsbar_comments_v1",
+      favs: "cvsbar_favorites_v1"
+    };
 
     const FLAVOR_KEYS = ["sweet", "sour", "bubble", "tea_coffee", "creamy", "booze"];
-    const FLAVOR_LABELS = {
-      sweet: "甜度",
-      sour: "酸度",
-      bubble: "氣泡",
-      tea_coffee: "茶咖啡",
-      creamy: "奶感",
-      booze: "酒感"
-    };
-    const FLAVOR_BAR_CLASS = {
-      sweet: "warm",
-      sour: "warm",
-      bubble: "",
-      tea_coffee: "tea",
-      creamy: "",
-      booze: ""
-    };
+    const FLAVOR_LABELS = { sweet: "甜度", sour: "酸度", bubble: "氣泡", tea_coffee: "茶咖啡", creamy: "奶感", booze: "酒感" };
+    const FLAVOR_BAR_CLASS = { sweet: "warm", sour: "warm", bubble: "", tea_coffee: "tea", creamy: "", booze: "" };
 
-    const REACTIONS_POS = [
-      { key: "repurchase", label: "會回購" },
-      { key: "smooth", label: "超順口" },
-      { key: "tried", label: "已試喝" }
+    const STATUS_LIST = [
+      { key: "", label: "未標記" },
+      { key: "wishlist", label: "想試試" },
+      { key: "tried", label: "已喝過" },
+      { key: "archived", label: "封存" }
     ];
-    const REACTIONS_WARN = [
-      { key: "sweet_warn", label: "偏甜注意" },
-      { key: "strong_warn", label: "酒感比想像重" },
-      { key: "more_ice", label: "多點冰更好" },
-      { key: "food_pair", label: "配炸物很搭" }
+    const STATUS_LABELS = Object.fromEntries(STATUS_LIST.map(s => [s.key, s.label]));
+
+    const STAMPS = [
+      { key: "favorite", label: "常喝愛款", cls: "pos" },
+      { key: "smooth", label: "超順口", cls: "pos" },
+      { key: "food_pair", label: "配炸物讚", cls: "pos" },
+      { key: "sweet", label: "偏甜", cls: "note" },
+      { key: "strong", label: "酒感偏重", cls: "note" },
+      { key: "more_ice", label: "多點冰", cls: "note" },
+      { key: "not_for_me", label: "不合胃口", cls: "skip" }
     ];
-    const ALL_REACTIONS = [...REACTIONS_POS, ...REACTIONS_WARN];
     const DEFAULT_BASE_ABV = { "伏特加": 40, "琴酒": 40, "威士忌": 40, "燒酒": 16.5, "利口酒": 15 };
 
     let officialDrinks = [];
-    let customDrinks = loadJson(LS_CUSTOM, []);
-    let reactionsMap = loadJson(LS_REACTIONS, {});
-    let commentsMap = loadJson(LS_COMMENTS, {});
-    let favorites = new Set(loadJson(LS_FAVS, []));
+    let state = { customDrinks: [], statusMap: {}, stampsMap: {}, notesMap: {} };
 
     let currentView = "all";
+    let filterStatus = "default";
     let filterBase = "全部";
     let filterCluster = "全部";
     let filterAbv = "全部";
@@ -444,9 +530,10 @@
     const drawInfo = document.getElementById("drawInfo");
     const detailModal = document.getElementById("detailModal");
     const submitModal = document.getElementById("submitModal");
+    const backupModal = document.getElementById("backupModal");
     const toastEl = document.getElementById("toast");
 
-    function loadJson(key, fallback) {
+    function loadJson(key, fallback = null) {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
@@ -455,21 +542,147 @@
       }
     }
 
-    function saveJson(key, value) {
+    function saveState() {
       try {
-        localStorage.setItem(key, JSON.stringify(value));
+        localStorage.setItem(LS_KEY, JSON.stringify(state));
       } catch {
         showToast("瀏覽器儲存空間已滿，無法保存");
       }
     }
 
+    function sanitizeState(raw) {
+      const customDrinks = Array.isArray(raw?.customDrinks) ? raw.customDrinks.filter(d => d && d.id && d.name).map(d => ({
+        ...d,
+        id: String(d.id),
+        name: String(d.name).trim(),
+        base_type: String(d.base_type || "伏特加"),
+        base_item: String(d.base_item || d.base_type || "伏特加"),
+        base_abv: Number(d.base_abv) || 0,
+        mixer: String(d.mixer || ""),
+        mixer_abv: Number(d.mixer_abv) || 0,
+        ratio: String(d.ratio || "1:3"),
+        ice: String(d.ice || "冰塊"),
+        flavors: FLAVOR_KEYS.reduce((acc, k) => {
+          const v = parseInt(d.flavors?.[k], 10);
+          acc[k] = Number.isFinite(v) ? Math.min(5, Math.max(1, v)) : 1;
+          return acc;
+        }, {})
+      })).map(d => {
+        const parsed = parseRatio(d.ratio);
+        const ra = Number(d.ratio_alcohol ?? parsed?.ra ?? 1);
+        const rm = Number(d.ratio_mixer ?? parsed?.rm ?? 3);
+        const est = (Number.isFinite(Number(d.est_abv)) && d.est_abv !== "" && d.est_abv !== null)
+          ? Number(d.est_abv)
+          : (parsed ? calcAbv(d.base_abv, d.mixer_abv, parsed) : null);
+        return {
+          ...d,
+          ratio_alcohol: ra,
+          ratio_mixer: rm,
+          est_abv: est,
+          abv_level: d.abv_level || getAbvLevel(est),
+          cluster_label: d.cluster_label || assignClusterLabel(d.flavors),
+          tags: Array.isArray(d.tags) ? d.tags : [d.base_type, "我的特調"],
+          vibe_note: String(d.vibe_note || ""),
+          tip: String(d.tip || "")
+        };
+      }) : [];
+
+      const validStatuses = new Set(["wishlist", "tried", "archived"]);
+      const statusMap = {};
+      if (raw?.statusMap && typeof raw.statusMap === "object") {
+        Object.entries(raw.statusMap).forEach(([id, st]) => {
+          if (validStatuses.has(st)) statusMap[String(id)] = st;
+        });
+      }
+
+      const validStamps = new Set(STAMPS.map(s => s.key));
+      const stampsMap = {};
+      if (raw?.stampsMap && typeof raw.stampsMap === "object") {
+        Object.entries(raw.stampsMap).forEach(([id, arr]) => {
+          if (Array.isArray(arr)) {
+            const clean = Array.from(new Set(arr.filter(k => validStamps.has(k))));
+            if (clean.length) stampsMap[String(id)] = clean;
+          }
+        });
+      }
+
+      const notesMap = {};
+      if (raw?.notesMap && typeof raw.notesMap === "object") {
+        Object.entries(raw.notesMap).forEach(([id, list]) => {
+          if (Array.isArray(list)) {
+            const clean = list
+              .filter(n => n && typeof n.content === "string" && n.content.trim())
+              .map(n => ({
+                id: String(n.id || Date.now() + Math.random()),
+                tweak: String(n.tweak || "").trim(),
+                content: String(n.content).trim(),
+                createdAt: String(n.createdAt || "")
+              }));
+            if (clean.length) notesMap[String(id)] = clean;
+          }
+        });
+      }
+      return { customDrinks, statusMap, stampsMap, notesMap };
+    }
+
+    function loadOrMigrateState() {
+      const existing = loadJson(LS_KEY, null);
+      if (existing) {
+        state = sanitizeState(existing);
+        return;
+      }
+      const oldCustom = loadJson(LEGACY_KEYS.custom, []);
+      const oldRx = loadJson(LEGACY_KEYS.reactions, {});
+      const oldComments = loadJson(LEGACY_KEYS.comments, {});
+      const oldFavs = loadJson(LEGACY_KEYS.favs, []);
+
+      const hasLegacy = (oldCustom && oldCustom.length) || Object.keys(oldRx || {}).length || Object.keys(oldComments || {}).length || (oldFavs && oldFavs.length);
+      if (!hasLegacy) return;
+
+      const statusMap = {};
+      const stampsMap = {};
+      const notesMap = {};
+
+      if (Array.isArray(oldFavs)) {
+        oldFavs.forEach(id => { statusMap[String(id)] = "wishlist"; });
+      }
+      const rxToStamp = {
+        repurchase: "favorite", smooth: "smooth", food_pair: "food_pair",
+        sweet_warn: "sweet", strong_warn: "strong", more_ice: "more_ice"
+      };
+      Object.entries(oldRx || {}).forEach(([id, obj]) => {
+        if (!obj || typeof obj !== "object") return;
+        if (obj.tried) statusMap[String(id)] = "tried";
+        const arr = [];
+        Object.entries(rxToStamp).forEach(([oldK, newK]) => {
+          if (obj[oldK]) arr.push(newK);
+        });
+        if (arr.length) stampsMap[String(id)] = arr;
+      });
+      Object.entries(oldComments || {}).forEach(([id, list]) => {
+        if (Array.isArray(list) && list.length) {
+          notesMap[String(id)] = list.map(c => ({
+            id: String(c.id || Date.now()),
+            tweak: String(c.tweak || "").trim(),
+            content: String(c.content || "").trim(),
+            createdAt: String(c.createdAt || "")
+          })).filter(n => n.content);
+        }
+      });
+      const customDrinks = Array.isArray(oldCustom) ? oldCustom.map(d => {
+        const copy = { ...d };
+        delete copy.author_name;
+        return copy;
+      }) : [];
+
+      state = sanitizeState({ customDrinks, statusMap, stampsMap, notesMap });
+      saveState();
+    }
+
     function esc(str) {
       return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     let toastTimer = null;
@@ -483,9 +696,29 @@
     function getAllDrinks() {
       return [
         ...officialDrinks.map(d => ({ ...d, source: "official" })),
-        ...customDrinks.map(d => ({ ...d, source: "community" }))
+        ...state.customDrinks.map(d => ({ ...d, source: "custom" }))
       ];
     }
+
+    function getStatus(drinkId) { return state.statusMap[drinkId] || ""; }
+    function setStatus(drinkId, nextStatus) {
+      if (!nextStatus) delete state.statusMap[drinkId];
+      else state.statusMap[drinkId] = nextStatus;
+      saveState();
+    }
+
+    function getStamps(drinkId) { return state.stampsMap[drinkId] || []; }
+    function toggleStamp(drinkId, stampKey) {
+      const curr = new Set(getStamps(drinkId));
+      if (curr.has(stampKey)) curr.delete(stampKey);
+      else curr.add(stampKey);
+      if (curr.size === 0) delete state.stampsMap[drinkId];
+      else state.stampsMap[drinkId] = Array.from(curr);
+      saveState();
+    }
+
+    function getNotes(drinkId) { return state.notesMap[drinkId] || []; }
+    function getStampDef(key) { return STAMPS.find(s => s.key === key); }
 
     function parseRatio(raw) {
       const s = String(raw || "").trim().replace(/：/g, ":").replace(/比/g, ":");
@@ -503,6 +736,74 @@
       return Math.round(val * 10) / 10;
     }
 
+    function splitMixers(raw) {
+      return String(raw || "").split(/[+＋]+/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function getPourGuide(d) {
+      const parsed = parseRatio(d.ratio);
+      const ra = Number(d.ratio_alcohol ?? parsed?.ra ?? 1);
+      const rm = Number(d.ratio_mixer ?? parsed?.rm ?? 3);
+      const total = ra + rm;
+      if (!(total > 0)) return { ra: 1, rm: 3, alcPct: 25, mixPct: 75, text: "" };
+      const alcPct = Math.round((ra / total) * 100);
+      const mixPct = 100 - alcPct;
+      let alcMl, mixMl;
+      if (ra === 1 && rm <= 5) {
+        const unit = total <= 2 ? 100 : 50;
+        alcMl = Math.round(ra * unit);
+        mixMl = Math.round(rm * unit);
+      } else {
+        const target = total <= 4 ? 200 : 250;
+        alcMl = Math.round((target * ra / total) / 5) * 5;
+        mixMl = target - alcMl;
+      }
+      const totalMl = alcMl + mixMl;
+      const mixers = splitMixers(d.mixer);
+      const text = mixers.length > 1
+        ? `參考（約 ${totalMl} ml）：酒 ${alcMl} ml ＋ ${mixers.map(m => `${m.split("／")[0]} ${Math.round(mixMl / mixers.length)} ml`).join("＋")}`
+        : `參考（約 ${totalMl} ml）：酒 ${alcMl} ml ＋ 飲料 ${mixMl} ml`;
+      return { ra, rm, alcPct, mixPct, text };
+    }
+
+    function buildMaterialsHtml(d) {
+      const iceText = String(d.ice || "冰塊").trim();
+      const iceLabel = iceText.includes("免冰") ? "溫度" : "冰塊";
+      const mixers = splitMixers(d.mixer);
+      const mixAbv = Number(d.mixer_abv) > 0 ? `~${d.mixer_abv}%` : "";
+      const mixerRows = mixers.map(m => `
+        <li class="mat-item">
+          <span class="mat-left"><span class="mat-kind mix">飲料</span><span>${esc(m)}</span></span>
+          ${mixAbv ? `<span class="mat-abv">${esc(mixAbv)}</span>` : ""}
+        </li>`).join("");
+      return `
+        <div class="materials-box">
+          <div class="sec-mini-title"><span>材料</span><span>超商一次拿齊</span></div>
+          <ul class="mat-list">
+            <li class="mat-item">
+              <span class="mat-left"><span class="mat-kind alc">酒</span><span>${esc(d.base_item || d.base_type)}</span></span>
+              <span class="mat-abv">~${esc(d.base_abv)}%</span>
+            </li>
+            ${mixerRows}
+            <li class="mat-item">
+              <span class="mat-left"><span class="mat-kind ice">${iceLabel}</span><span>${esc(iceText)}</span></span>
+            </li>
+          </ul>
+        </div>`;
+    }
+
+    function buildRatioBarHtml(g) {
+      return `
+        <div class="ratio-bar" aria-label="酒 ${g.alcPct}% 飲料 ${g.mixPct}%">
+          <div class="ratio-seg-alc" style="width:${g.alcPct}%"></div>
+          <div class="ratio-seg-mix" style="width:${g.mixPct}%"></div>
+        </div>
+        <div class="recipe-legend">
+          <span>■ 酒 ${g.ra} 份（${g.alcPct}%）</span>
+          <span>■ 飲料 ${g.rm} 份（${g.mixPct}%）</span>
+        </div>`;
+    }
+
     function getAbvLevel(abv) {
       if (abv === null || Number.isNaN(abv)) return "未知";
       if (abv <= 5.0) return "輕微醺";
@@ -517,10 +818,8 @@
       return "順口不氣泡派";
     }
 
-    // StandardScaler + Cosine Similarity（與 process_drinks.py 同一套算法）
     function getScalerStats(drinks) {
-      const means = {};
-      const stds = {};
+      const means = {}, stds = {};
       FLAVOR_KEYS.forEach(k => {
         const vals = drinks.map(d => Number(d.flavors?.[k] ?? 1));
         const mean = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length);
@@ -537,64 +836,50 @@
         const s = stats.stds[k];
         const v1 = s > 0 ? ((Number(f1?.[k] ?? 1)) - stats.means[k]) / s : 0;
         const v2 = s > 0 ? ((Number(f2?.[k] ?? 1)) - stats.means[k]) / s : 0;
-        dot += v1 * v2;
-        n1 += v1 * v1;
-        n2 += v2 * v2;
+        dot += v1 * v2; n1 += v1 * v1; n2 += v2 * v2;
       });
-      if (n1 === 0 || n2 === 0) return 0;
-      return dot / (Math.sqrt(n1) * Math.sqrt(n2));
-    }
-
-    function findSimilarForFlavors(flavors, excludeId = null) {
-      const all = getAllDrinks();
-      if (all.length === 0) return [];
-      const stats = getScalerStats(all);
-      return all
-        .filter(d => d.id !== excludeId)
-        .map(d => ({ id: d.id, name: d.name, score: Math.round(computeCosineSim(flavors, d.flavors, stats) * 100) / 100 }))
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 5);
-    }
-
-    function getReactionState(drinkId, key) {
-      return Boolean(reactionsMap[drinkId]?.[key]);
-    }
-
-    function getReactionCount(drinkId, key) {
-      return getReactionState(drinkId, key) ? 1 : 0;
-    }
-
-    function getPositiveScore(drinkId) {
-      return REACTIONS_POS.reduce((sum, r) => sum + getReactionCount(drinkId, r.key), 0);
-    }
-
-    function getCommentCount(drinkId) {
-      return (commentsMap[drinkId] || []).length;
-    }
-
-    function getReactionLabel(key) {
-      return ALL_REACTIONS.find(r => r.key === key)?.label || key;
+      return (n1 === 0 || n2 === 0) ? 0 : dot / (Math.sqrt(n1) * Math.sqrt(n2));
     }
 
     function getFilteredDrinks() {
       const q = searchQuery.trim().toLowerCase();
       let list = getAllDrinks().filter(d => {
+        const st = getStatus(d.id);
+        const stamps = getStamps(d.id);
+
         if (currentView === "official" && d.source !== "official") return false;
-        if (currentView === "community" && d.source !== "community") return false;
-        if (currentView === "favorites" && !favorites.has(d.id)) return false;
+        if (currentView === "custom" && d.source !== "custom") return false;
+        if (currentView === "wishlist" && st !== "wishlist") return false;
+        if (currentView === "tried" && st !== "tried") return false;
+
+        if (currentView !== "wishlist" && currentView !== "tried") {
+          if (filterStatus === "default") {
+            if (st === "archived") return false;
+          } else if (filterStatus === "unset") {
+            if (st !== "") return false;
+          } else {
+            if (st !== filterStatus) return false;
+          }
+        }
+
         if (filterBase !== "全部" && d.base_type !== filterBase) return false;
         if (filterCluster !== "全部" && d.cluster_label !== filterCluster) return false;
         if (filterAbv !== "全部" && d.abv_level !== filterAbv) return false;
-        if (sortMode.startsWith("rx_only:")) {
-          const rxKey = sortMode.slice("rx_only:".length);
-          if (getReactionCount(d.id, rxKey) <= 0) return false;
-        } else if (sortMode === "has_comments") {
-          if (getCommentCount(d.id) <= 0) return false;
+
+        if (sortMode.startsWith("stamp_only:")) {
+          const sk = sortMode.slice("stamp_only:".length);
+          if (!stamps.includes(sk)) return false;
+        } else if (sortMode === "has_notes") {
+          if (getNotes(d.id).length === 0) return false;
         }
+
         if (q) {
+          const stampLabels = stamps.map(k => getStampDef(k)?.label || "").join(" ");
+          const notesText = getNotes(d.id).map(n => `${n.tweak} ${n.content}`).join(" ");
           const hay = [
             d.name, d.base_type, d.base_item, d.mixer,
-            d.cluster_label, d.vibe_note, d.tip, d.author_name || "",
+            d.cluster_label, d.vibe_note, d.tip,
+            STATUS_LABELS[st] || "", stampLabels, notesText,
             ...(d.tags || [])
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
@@ -602,15 +887,17 @@
         return true;
       });
 
-      if (sortMode === "popular") {
-        list.sort((a, b) => getPositiveScore(b.id) - getPositiveScore(a.id) || getCommentCount(b.id) - getCommentCount(a.id));
-      } else if (sortMode === "comments_desc") {
-        list.sort((a, b) => getCommentCount(b.id) - getCommentCount(a.id) || getPositiveScore(b.id) - getPositiveScore(a.id));
-      } else if (sortMode.startsWith("rx_only:")) {
-        const rxKey = sortMode.slice("rx_only:".length);
-        list.sort((a, b) => getReactionCount(b.id, rxKey) - getReactionCount(a.id, rxKey) || getPositiveScore(b.id) - getPositiveScore(a.id) || getCommentCount(b.id) - getCommentCount(a.id));
-      } else if (sortMode === "has_comments") {
-        list.sort((a, b) => getCommentCount(b.id) - getCommentCount(a.id) || getPositiveScore(b.id) - getPositiveScore(a.id));
+      if (sortMode === "tried_first") {
+        const rank = id => {
+          const st = getStatus(id);
+          const hasStamps = getStamps(id).length > 0 ? 1 : 0;
+          if (st === "tried") return 3 + hasStamps;
+          if (st === "wishlist") return 2 + hasStamps;
+          return hasStamps;
+        };
+        list.sort((a, b) => rank(b.id) - rank(a.id) || getNotes(b.id).length - getNotes(a.id).length);
+      } else if (sortMode === "notes_desc" || sortMode === "has_notes") {
+        list.sort((a, b) => getNotes(b.id).length - getNotes(a.id).length || getStamps(b.id).length - getStamps(a.id).length);
       } else if (sortMode === "abv_asc") {
         list.sort((a, b) => (a.est_abv ?? 99) - (b.est_abv ?? 99));
       } else if (sortMode === "abv_desc") {
@@ -620,6 +907,13 @@
     }
 
     function buildFilterButtons() {
+      const statusOptions = [
+        { val: "default", label: "全部" },
+        { val: "wishlist", label: "想試試" },
+        { val: "tried", label: "已喝過" },
+        { val: "unset", label: "未標記" },
+        { val: "archived", label: "封存" }
+      ];
       const baseOptions = ["全部", "伏特加", "琴酒", "威士忌", "燒酒", "利口酒"];
       const clusterOptions = ["全部", "氣泡爽口派", "茶感清爽派", "甜甜微醺派", "順口不氣泡派"];
       const abvOptions = [
@@ -629,6 +923,13 @@
         { val: "偏有感", label: "偏有感 >8%" }
       ];
 
+      renderPillRow("statusFilterRow", "試喝狀態", statusOptions, "status-pill", () => filterStatus, v => {
+        filterStatus = v;
+        if (currentView === "wishlist" || currentView === "tried") {
+          currentView = "all";
+          document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.view === "all"));
+        }
+      });
       renderPillRow("baseFilterRow", "基酒", baseOptions.map(v => ({ val: v, label: v })), "", () => filterBase, v => { filterBase = v; });
       renderPillRow("clusterFilterRow", "口感派別", clusterOptions.map(v => ({ val: v, label: v })), "cluster-pill", () => filterCluster, v => { filterCluster = v; });
       renderPillRow("abvFilterRow", "微醺程度", abvOptions, "abv-pill", () => filterAbv, v => { filterAbv = v; });
@@ -653,30 +954,38 @@
     }
 
     function renderGrid() {
+      const all = getAllDrinks();
       const list = getFilteredDrinks();
-      const total = getAllDrinks().length;
-      const commText = customDrinks.length > 0 ? `・網友 ${customDrinks.length}` : "";
-      const sourceNote = total > 0 ? `（官方 ${officialDrinks.length}${commText}）` : "";
-      countText.textContent = `顯示 ${list.length} / 共 ${total} 杯${sourceNote}`;
-      drinksGrid.innerHTML = "";
+      const customCount = state.customDrinks.length;
+      const archivedCount = all.filter(d => getStatus(d.id) === "archived").length;
 
+      const metaParts = [`基本款 ${officialDrinks.length}`];
+      if (customCount > 0) metaParts.push(`我的特調 ${customCount}`);
+      if (archivedCount > 0 && filterStatus !== "archived") metaParts.push(`已封存 ${archivedCount}`);
+      countText.textContent = `顯示 ${list.length} / 共 ${all.length} 杯（${metaParts.join("・")}）`;
+
+      drinksGrid.innerHTML = "";
       if (list.length === 0) {
-        const isTagFilter = sortMode.startsWith("rx_only:") || sortMode === "has_comments";
-        let msg = "找不到符合篩選條件的調酒，試試放寬條件或換個關鍵字。";
-        if (isTagFilter) {
-          const targetName = sortMode.startsWith("rx_only:")
-            ? `「${getReactionLabel(sortMode.slice("rx_only:".length))}」`
-            : "試喝心得";
-          msg = `目前還沒有任何酒單有${targetName}標記，點進卡片「💬 心得」就能當第一位！`;
-        } else if (currentView === "community" && customDrinks.length === 0) {
-          msg = "目前還沒有網友特調，點右上角「＋ 投稿我的特調」來當第一位吧！";
-        } else if (currentView === "favorites") {
-          msg = "還沒有收藏任何酒單，點卡片左下角「♡ 收藏」就能收進這裡。";
+        const isStampFilter = sortMode.startsWith("stamp_only:") || sortMode === "has_notes";
+        let msg = "找不到符合條件的酒單，試試放寬篩選或換個關鍵字。";
+        if (isStampFilter) {
+          const target = sortMode.startsWith("stamp_only:")
+            ? `「${getStampDef(sortMode.slice("stamp_only:".length))?.label || ""}」印章`
+            : "試喝筆記";
+          msg = `目前還沒有蓋上${target}的酒單，點卡片右下「📝 筆記」就能紀錄！`;
+        } else if (currentView === "custom" && customCount === 0) {
+          msg = "還沒有自訂特調，點右上角「＋ 新增我的特調」來記第一杯吧！";
+        } else if (currentView === "wishlist") {
+          msg = "「想試試」清單目前是空的，點卡片左下角的「＋ 想試試」就能先存起來。";
+        } else if (currentView === "tried") {
+          msg = "還沒有標記「已喝過」的酒單，喝完記得回來蓋章紀錄！";
+        } else if (filterStatus === "archived") {
+          msg = "目前沒有已封存的酒單。";
         }
         drinksGrid.innerHTML = `
           <div class="state-box">
             ${esc(msg)}
-            ${isTagFilter ? `<div style="margin-top:12px;"><button type="button" class="btn-outline" id="resetSortBtn">回到預設排序</button></div>` : ""}
+            ${isStampFilter ? `<div style="margin-top:12px;"><button type="button" class="btn-outline" id="resetSortBtn">回到預設排序</button></div>` : ""}
           </div>
         `;
         const resetSortBtn = document.getElementById("resetSortBtn");
@@ -690,27 +999,41 @@
         return;
       }
 
-      const activeRxFilter = sortMode.startsWith("rx_only:") ? sortMode.slice("rx_only:".length) : null;
-      const orderedReactions = activeRxFilter
-        ? [...ALL_REACTIONS].sort((a, b) => (b.key === activeRxFilter ? 1 : 0) - (a.key === activeRxFilter ? 1 : 0))
-        : ALL_REACTIONS;
+      const activeStampFilter = sortMode.startsWith("stamp_only:") ? sortMode.slice("stamp_only:".length) : null;
+      const statsForCustom = all.length > 1 ? getScalerStats(all) : null;
 
       list.forEach(d => {
         const card = document.createElement("article");
-        card.className = "flip-card";
+        const st = getStatus(d.id);
+        card.className = `flip-card ${st === "archived" ? "archived" : ""}`;
         card.dataset.id = d.id;
 
-        const isFav = favorites.has(d.id);
-        const rxBadges = [];
-        orderedReactions.forEach(rx => {
-          const cnt = getReactionCount(d.id, rx.key);
-          if (cnt > 0) {
-            const isPos = REACTIONS_POS.some(p => p.key === rx.key);
-            rxBadges.push(`<span class="mini-rx ${isPos ? "pos" : "warn"}">${esc(rx.label)} · ${cnt}</span>`);
-          }
-        });
-        const cCount = getCommentCount(d.id);
-        const simList = Array.isArray(d.similar) && d.similar.length > 0 ? d.similar : findSimilarForFlavors(d.flavors, d.id);
+        const statusBadge = st
+          ? `<span class="badge badge-status-${st}">${esc(STATUS_LABELS[st])}</span>`
+          : "";
+
+        let stampKeys = [...getStamps(d.id)];
+        if (activeStampFilter) {
+          stampKeys.sort((a, b) => (b === activeStampFilter ? 1 : 0) - (a === activeStampFilter ? 1 : 0));
+        }
+        const stampsHtml = stampKeys
+          .map(k => getStampDef(k))
+          .filter(Boolean)
+          .slice(0, 4)
+          .map(def => `<span class="mini-stamp ${def.cls}">${esc(def.label)}</span>`)
+          .join("");
+
+        const nCount = getNotes(d.id).length;
+        const simList = Array.isArray(d.similar) && d.similar.length > 0
+          ? d.similar
+          : (statsForCustom ? all.filter(x => x.id !== d.id).map(x => ({ id: x.id, name: x.name, score: Math.round(computeCosineSim(d.flavors, x.flavors, statsForCustom) * 100) / 100 })).sort((a, b) => b.score - a.score).slice(0, 4) : []);
+        const g = getPourGuide(d);
+
+        let stBtnLabel = "＋ 想試試";
+        let stBtnCls = "";
+        if (st === "wishlist") { stBtnLabel = "★ 想試試"; stBtnCls = "st-wishlist"; }
+        else if (st === "tried") { stBtnLabel = "✓ 已喝過"; stBtnCls = "st-tried"; }
+        else if (st === "archived") { stBtnLabel = "已封存"; stBtnCls = "st-archived"; }
 
         const barsHtml = FLAVOR_KEYS.map(k => {
           const val = Number(d.flavors?.[k] ?? 1);
@@ -720,35 +1043,38 @@
               <span>${FLAVOR_LABELS[k]}</span>
               <div class="f-track"><div class="f-fill ${FLAVOR_BAR_CLASS[k]}" style="width:${pct}%"></div></div>
               <span>${val}</span>
-            </div>
-          `;
+            </div>`;
         }).join("");
 
         card.innerHTML = `
           <div class="flip-card-inner">
             <div class="flip-card-front">
-              <div>
-                <div class="tag-row">
-                  <span class="badge ${d.source === "community" ? "badge-community" : "badge-official"}">${d.source === "community" ? "網友特調" : "官方基本款"}</span>
-                  <span class="badge badge-cluster">${esc(d.cluster_label || "順口不氣泡派")}</span>
-                  <span class="badge badge-abv">${esc(d.abv_level)} ~${esc(d.est_abv)}%</span>
+              <div class="card-front-body">
+                <div>
+                  <div class="tag-row">
+                    ${statusBadge}
+                    <span class="badge ${d.source === "custom" ? "badge-custom" : "badge-official"}">${d.source === "custom" ? "我的特調" : "基本款"}</span>
+                    <span class="badge badge-cluster">${esc(d.cluster_label || "順口不氣泡派")}</span>
+                    <span class="badge badge-abv">${esc(d.abv_level)} ~${esc(d.est_abv)}%</span>
+                  </div>
+                  <div class="drink-name">${esc(d.name)}</div>
+                  <p class="drink-vibe">${esc(d.vibe_note || "點擊翻面看口感條與相似推薦")}</p>
                 </div>
-                <div class="drink-name">${esc(d.name)}</div>
+                ${buildMaterialsHtml(d)}
                 <div class="drink-combo">
                   <div class="recipe-main">
-                    <span class="recipe-pair">${esc(d.base_item || d.base_type)} ＋ ${esc(d.mixer)}</span>
+                    <span class="recipe-pair">配方比例（酒 : 飲料）</span>
                     <span class="recipe-ratio">${esc(d.ratio)}</span>
                   </div>
-                  <div class="recipe-meta">冰塊：${esc(d.ice || "冰塊")}</div>
+                  ${buildRatioBarHtml(g)}
+                  ${g.text ? `<div class="recipe-meta">${esc(g.text)}</div>` : ""}
                 </div>
-                <p class="drink-vibe">${esc(d.vibe_note || "點擊翻面看口感條與相似推薦")}</p>
-                ${d.source === "community" ? `<div class="drink-author">by ${esc(d.author_name || "匿名調酒師")}</div>` : ""}
-                ${rxBadges.length ? `<div class="mini-reactions">${rxBadges.slice(0, 3).join("")}</div>` : ""}
+                ${stampsHtml ? `<div class="stamp-row">${stampsHtml}</div>` : ""}
               </div>
               <div class="card-footer">
                 <div class="card-btn-group">
-                  <button type="button" class="icon-btn ${isFav ? "fav-active" : ""}" data-act="fav">${isFav ? "♥ 已收藏" : "♡ 收藏"}</button>
-                  <button type="button" class="icon-btn" data-act="detail">💬 心得${cCount ? ` (${cCount})` : ""}</button>
+                  <button type="button" class="icon-btn ${stBtnCls}" data-act="cycle" title="點一下切換：未標記 → 想試試 → 已喝過">${stBtnLabel}</button>
+                  <button type="button" class="icon-btn" data-act="detail">📝 筆記${nCount ? ` · ${nCount}` : ""}</button>
                 </div>
                 <span class="flip-hint">翻面 →</span>
               </div>
@@ -760,12 +1086,13 @@
                   <span>${esc(d.name)}</span>
                   <span class="badge badge-abv">約 ${esc(d.est_abv)}%</span>
                 </div>
-                <div class="recipe-line" style="margin-top:8px;">
+                <div class="recipe-line" style="margin-top:6px;">
                   <div class="recipe-main">
                     <span class="recipe-pair">${esc(d.base_item || d.base_type)}（~${esc(d.base_abv)}%）＋ ${esc(d.mixer)}</span>
                     <span class="recipe-ratio">${esc(d.ratio)}</span>
                   </div>
-                  <div class="recipe-meta">比例（酒 : 飲料）｜冰塊：${esc(d.ice || "冰塊")}</div>
+                  ${buildRatioBarHtml(g)}
+                  <div class="recipe-meta">${esc(g.text)}｜${esc(d.ice || "冰塊")}</div>
                 </div>
               </div>
               <div class="flavor-bars">${barsHtml}</div>
@@ -775,7 +1102,7 @@
                 ${simList.slice(0, 4).map(s => `<button type="button" class="sim-chip" data-sim="${esc(s.id)}">${esc(s.name)}</button>`).join("")}
               </div>
               <div class="card-footer" style="margin-top:auto;">
-                <button type="button" class="icon-btn" data-act="detail">💬 投票與心得</button>
+                <button type="button" class="icon-btn" data-act="detail">📝 狀態・印章・筆記</button>
                 <span class="flip-hint">← 回正面</span>
               </div>
             </div>
@@ -784,17 +1111,24 @@
 
         card.addEventListener("click", () => card.classList.toggle("flipped"));
 
-        card.querySelector('[data-act="fav"]').addEventListener("click", (e) => {
+        card.querySelector('[data-act="cycle"]').addEventListener("click", (e) => {
           e.stopPropagation();
-          if (favorites.has(d.id)) {
-            favorites.delete(d.id);
-            showToast("已從收藏移除");
-          } else {
-            favorites.add(d.id);
-            showToast("已收進「我的收藏」");
+          const curr = getStatus(d.id);
+          let next = "wishlist";
+          let toastMsg = `已將「${d.name}」加入想試試`;
+          if (curr === "wishlist") {
+            next = "tried";
+            toastMsg = `已標記「${d.name}」為已喝過`;
+          } else if (curr === "tried") {
+            next = "";
+            toastMsg = `已取消「${d.name}」的試喝狀態`;
+          } else if (curr === "archived") {
+            next = "";
+            toastMsg = `已取消封存「${d.name}」`;
           }
-          saveJson(LS_FAVS, Array.from(favorites));
+          setStatus(d.id, next);
           renderGrid();
+          showToast(toastMsg);
         });
 
         card.querySelectorAll('[data-act="detail"]').forEach(btn => {
@@ -819,6 +1153,7 @@
       let el = drinksGrid.querySelector(`.flip-card[data-id="${CSS.escape(targetId)}"]`);
       if (!el) {
         currentView = "all";
+        filterStatus = getStatus(targetId) === "archived" ? "archived" : "default";
         filterBase = "全部";
         filterCluster = "全部";
         filterAbv = "全部";
@@ -844,21 +1179,15 @@
       if (!d) return;
       activeDetailId = drinkId;
 
-      document.getElementById("dTags").innerHTML = `
-        <span class="badge ${d.source === "community" ? "badge-community" : "badge-official"}">${d.source === "community" ? "網友特調" : "官方基本款"}</span>
-        <span class="badge badge-cluster">${esc(d.cluster_label)}</span>
-        <span class="badge badge-abv">${esc(d.abv_level)} ~${esc(d.est_abv)}%</span>
-      `;
       document.getElementById("dTitle").textContent = d.name;
+      const g = getPourGuide(d);
       document.getElementById("dRecipe").innerHTML = `
         <div class="recipe-main">
           <span class="recipe-pair">${esc(d.base_item || d.base_type)}（~${esc(d.base_abv)}%）＋ ${esc(d.mixer)}</span>
           <span class="recipe-ratio">${esc(d.ratio)}</span>
         </div>
-        <div class="recipe-meta">
-          比例（酒 : 飲料）｜冰塊：${esc(d.ice || "冰塊")}
-          ${d.source === "community" ? `｜投稿人：${esc(d.author_name || "匿名調酒師")}` : ""}
-        </div>
+        ${buildRatioBarHtml(g)}
+        <div class="recipe-meta">${esc(g.text)}｜${esc(d.ice || "冰塊")}</div>
       `;
       document.getElementById("dVibe").textContent = d.vibe_note || "暫無描述。";
       const dTip = document.getElementById("dTip");
@@ -869,107 +1198,188 @@
         dTip.style.display = "none";
       }
 
-      document.getElementById("dDeleteDrinkBtn").style.display = d.source === "community" ? "inline-block" : "none";
-      renderDetailReactions(drinkId);
-      renderDetailComments(drinkId);
+      document.getElementById("dCustomActions").style.display = d.source === "custom" ? "flex" : "none";
+      renderDetailTags(d);
+      renderDetailStatus(drinkId);
+      renderDetailStamps(drinkId);
+      renderDetailNotes(drinkId);
       detailModal.classList.add("open");
     }
 
-    function renderDetailReactions(drinkId) {
-      const renderGroup = (elId, list, cls) => {
-        const box = document.getElementById(elId);
-        box.innerHTML = "";
-        list.forEach(rx => {
-          const active = getReactionState(drinkId, rx.key);
-          const cnt = getReactionCount(drinkId, rx.key);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `rx-btn ${cls} ${active ? "active" : ""}`;
-          btn.textContent = cnt > 0 ? `${rx.label} · ${cnt}` : rx.label;
-          btn.addEventListener("click", () => {
-            if (!reactionsMap[drinkId]) reactionsMap[drinkId] = {};
-            reactionsMap[drinkId][rx.key] = !active;
-            saveJson(LS_REACTIONS, reactionsMap);
-            renderDetailReactions(drinkId);
-            renderGrid();
-          });
-          box.appendChild(btn);
-        });
-      };
-      renderGroup("dRxPos", REACTIONS_POS, "pos");
-      renderGroup("dRxWarn", REACTIONS_WARN, "warn");
+    function renderDetailTags(d) {
+      const st = getStatus(d.id);
+      document.getElementById("dTags").innerHTML = `
+        ${st ? `<span class="badge badge-status-${st}">${esc(STATUS_LABELS[st])}</span>` : ""}
+        <span class="badge ${d.source === "custom" ? "badge-custom" : "badge-official"}">${d.source === "custom" ? "我的特調" : "基本款"}</span>
+        <span class="badge badge-cluster">${esc(d.cluster_label)}</span>
+        <span class="badge badge-abv">${esc(d.abv_level)} ~${esc(d.est_abv)}%</span>
+      `;
     }
 
-    function renderDetailComments(drinkId) {
-      const list = commentsMap[drinkId] || [];
-      document.getElementById("dCommentCount").textContent = list.length > 0 ? `（${list.length}）` : "";
-      const box = document.getElementById("dCommentList");
+    function renderDetailStatus(drinkId) {
+      const box = document.getElementById("dStatusGroup");
+      const curr = getStatus(drinkId);
+      box.innerHTML = "";
+      STATUS_LIST.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `status-btn ${curr === item.key ? "active" : ""}`;
+        btn.dataset.st = item.key;
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => {
+          setStatus(drinkId, item.key);
+          const d = getAllDrinks().find(x => x.id === drinkId);
+          if (d) renderDetailTags(d);
+          renderDetailStatus(drinkId);
+          renderGrid();
+          showToast(item.key ? `狀態已設為「${item.label}」` : "已清除試喝狀態");
+        });
+        box.appendChild(btn);
+      });
+      const wrap = document.getElementById("nAutoTriedWrap");
+      wrap.style.display = curr === "tried" ? "none" : "inline-flex";
+      document.getElementById("nAutoTried").checked = curr !== "archived";
+    }
+
+    function renderDetailStamps(drinkId) {
+      const box = document.getElementById("dStampGroup");
+      const curr = new Set(getStamps(drinkId));
+      box.innerHTML = "";
+      STAMPS.forEach(st => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `stamp-btn ${st.cls} ${curr.has(st.key) ? "active" : ""}`;
+        btn.textContent = st.label;
+        btn.addEventListener("click", () => {
+          toggleStamp(drinkId, st.key);
+          renderDetailStamps(drinkId);
+          renderGrid();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderDetailNotes(drinkId) {
+      const list = getNotes(drinkId);
+      document.getElementById("dNoteCount").textContent = list.length > 0 ? `（${list.length}）` : "";
+      const box = document.getElementById("dNoteList");
       box.innerHTML = "";
       if (list.length === 0) {
-        box.innerHTML = `<div style="font-size:0.82rem; color:var(--muted); padding:8px 0;">還沒有人留言，來寫第一則試喝心得或微調建議吧！</div>`;
+        box.innerHTML = `<div style="font-size:0.82rem; color:var(--muted); padding:8px 0;">還沒有試喝筆記，喝完記一句免得下次忘記！</div>`;
         return;
       }
-      list.forEach(c => {
+      list.forEach(n => {
         const item = document.createElement("div");
         item.className = "comment-item";
         item.innerHTML = `
           <div class="comment-meta">
-            <span><strong>${esc(c.author || "匿名酒友")}</strong>・${esc(c.createdAt)}</span>
-            <button type="button" class="link-del" data-cid="${esc(c.id)}">刪除</button>
+            <span>${esc(n.createdAt)}</span>
+            <button type="button" class="link-del" data-nid="${esc(n.id)}">刪除</button>
           </div>
-          ${c.tweak ? `<div class="tweak-pill">微調：${esc(c.tweak)}</div>` : ""}
-          <div>${esc(c.content)}</div>
+          ${n.tweak ? `<div class="tweak-pill">微調：${esc(n.tweak)}</div>` : ""}
+          <div>${esc(n.content)}</div>
         `;
         item.querySelector(".link-del").addEventListener("click", () => {
-          commentsMap[drinkId] = (commentsMap[drinkId] || []).filter(x => x.id !== c.id);
-          saveJson(LS_COMMENTS, commentsMap);
-          renderDetailComments(drinkId);
+          const next = getNotes(drinkId).filter(x => x.id !== n.id);
+          if (next.length) state.notesMap[drinkId] = next;
+          else delete state.notesMap[drinkId];
+          saveState();
+          renderDetailNotes(drinkId);
           renderGrid();
         });
         box.appendChild(item);
       });
     }
 
-    document.getElementById("commentForm").addEventListener("submit", (e) => {
+    document.getElementById("noteForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!activeDetailId) return;
-      const content = document.getElementById("cContent").value.trim();
+      const content = document.getElementById("nContent").value.trim();
       if (!content) return;
-      const author = document.getElementById("cAuthor").value.trim() || "匿名酒友";
-      const tweak = document.getElementById("cTweak").value.trim();
+      const tweak = document.getElementById("nTweak").value.trim();
       const now = new Date();
       const createdAt = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
-      if (!commentsMap[activeDetailId]) commentsMap[activeDetailId] = [];
-      commentsMap[activeDetailId].unshift({
-        id: String(Date.now()),
-        author,
-        tweak,
-        content,
-        createdAt
-      });
-      saveJson(LS_COMMENTS, commentsMap);
+      if (!state.notesMap[activeDetailId]) state.notesMap[activeDetailId] = [];
+      state.notesMap[activeDetailId].unshift({ id: String(Date.now()), tweak, content, createdAt });
+
+      const autoTried = document.getElementById("nAutoTried");
+      if (getStatus(activeDetailId) !== "tried" && autoTried.checked) {
+        state.statusMap[activeDetailId] = "tried";
+      }
+      saveState();
       e.target.reset();
-      renderDetailComments(activeDetailId);
+      const d = getAllDrinks().find(x => x.id === activeDetailId);
+      if (d) renderDetailTags(d);
+      renderDetailStatus(activeDetailId);
+      renderDetailNotes(activeDetailId);
       renderGrid();
-      showToast("心得已送出");
+      showToast("試喝筆記已儲存");
+    });
+
+    document.getElementById("dEditDrinkBtn").addEventListener("click", () => {
+      if (!activeDetailId) return;
+      const target = state.customDrinks.find(x => x.id === activeDetailId);
+      if (!target) return;
+      detailModal.classList.remove("open");
+      openSubmitModal(target);
     });
 
     document.getElementById("dDeleteDrinkBtn").addEventListener("click", () => {
       if (!activeDetailId) return;
-      const target = customDrinks.find(x => x.id === activeDetailId);
+      const target = state.customDrinks.find(x => x.id === activeDetailId);
       if (!target) return;
       if (!confirm(`確定要刪除「${target.name}」嗎？`)) return;
-      customDrinks = customDrinks.filter(x => x.id !== activeDetailId);
-      favorites.delete(activeDetailId);
-      saveJson(LS_CUSTOM, customDrinks);
-      saveJson(LS_FAVS, Array.from(favorites));
+      state.customDrinks = state.customDrinks.filter(x => x.id !== activeDetailId);
+      delete state.statusMap[activeDetailId];
+      delete state.stampsMap[activeDetailId];
+      delete state.notesMap[activeDetailId];
+      if (lastDrawnId === activeDetailId) { lastDrawnId = null; drawResult.classList.remove("open"); }
+      saveState();
       detailModal.classList.remove("open");
       renderGrid();
-      showToast("已刪除自創投稿");
+      showToast("已刪除這杯自訂特調");
     });
 
-    // Submit form helpers
+    function openSubmitModal(editTarget = null) {
+      pendingDupBypass = false;
+      document.getElementById("dupWarn").classList.remove("open");
+      const form = document.getElementById("submitForm");
+      form.reset();
+
+      if (editTarget) {
+        document.getElementById("sEditId").value = editTarget.id;
+        document.getElementById("submitModalTitle").textContent = "編輯我的特調";
+        document.getElementById("submitModalSub").textContent = "微調比例、口感分數或小提醒後儲存。";
+        document.getElementById("confirmSubmitBtn").textContent = "儲存修改";
+        document.getElementById("sName").value = editTarget.name;
+        document.getElementById("sBaseType").value = editTarget.base_type;
+        document.getElementById("sBaseItem").value = editTarget.base_item || "";
+        document.getElementById("sBaseAbv").value = editTarget.base_abv;
+        document.getElementById("sMixer").value = editTarget.mixer;
+        document.getElementById("sMixerAbv").value = editTarget.mixer_abv || 0;
+        document.getElementById("sRatio").value = editTarget.ratio;
+        document.getElementById("sIce").value = editTarget.ice || "冰塊";
+        document.getElementById("sVibe").value = editTarget.vibe_note || "";
+        document.getElementById("sTip").value = editTarget.tip || "";
+        FLAVOR_KEYS.forEach(k => {
+          const val = editTarget.flavors?.[k] ?? 1;
+          document.getElementById(`s_${k}`).value = val;
+          document.getElementById(`v_${k}`).textContent = val;
+        });
+      } else {
+        document.getElementById("sEditId").value = "";
+        document.getElementById("submitModalTitle").textContent = "新增我的特調";
+        document.getElementById("submitModalSub").textContent = "記下自己的隨手搭配方，方便下次直接照著拿。";
+        document.getElementById("confirmSubmitBtn").textContent = "加入我的特調";
+        FLAVOR_KEYS.forEach(k => {
+          document.getElementById(`v_${k}`).textContent = document.getElementById(`s_${k}`).value;
+        });
+      }
+      updateSubmitPreview();
+      submitModal.classList.add("open");
+    }
+
     function updateSubmitPreview() {
       const baseAbv = parseFloat(document.getElementById("sBaseAbv").value) || 0;
       const mixerAbv = parseFloat(document.getElementById("sMixerAbv").value) || 0;
@@ -992,7 +1402,9 @@
       document.getElementById(id).addEventListener("input", () => {
         pendingDupBypass = false;
         document.getElementById("dupWarn").classList.remove("open");
-        document.getElementById("confirmSubmitBtn").textContent = "發布到我的特調";
+        if (!document.getElementById("sEditId").value) {
+          document.getElementById("confirmSubmitBtn").textContent = "加入我的特調";
+        }
         updateSubmitPreview();
       });
     });
@@ -1002,14 +1414,16 @@
         document.getElementById(`v_${k}`).textContent = el.value;
         pendingDupBypass = false;
         document.getElementById("dupWarn").classList.remove("open");
-        document.getElementById("confirmSubmitBtn").textContent = "發布到我的特調";
+        if (!document.getElementById("sEditId").value) {
+          document.getElementById("confirmSubmitBtn").textContent = "加入我的特調";
+        }
       });
     });
 
     document.getElementById("submitForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const editId = document.getElementById("sEditId").value;
       const name = document.getElementById("sName").value.trim();
-      const author_name = document.getElementById("sAuthor").value.trim() || "匿名調酒師";
       const base_type = document.getElementById("sBaseType").value;
       const base_item = document.getElementById("sBaseItem").value.trim() || base_type;
       const base_abv = parseFloat(document.getElementById("sBaseAbv").value) || 0;
@@ -1024,86 +1438,216 @@
       const flavors = {};
       FLAVOR_KEYS.forEach(k => { flavors[k] = parseInt(document.getElementById(`s_${k}`).value, 10); });
 
-      // ML 相似度防重複溫柔提醒
       const all = getAllDrinks();
-      if (!pendingDupBypass && all.length > 0) {
+      if (!editId && !pendingDupBypass && all.length > 0) {
         const stats = getScalerStats(all);
         const topMatch = all
           .map(d => ({ d, score: computeCosineSim(flavors, d.flavors, stats) }))
           .sort((a, b) => b.score - a.score)[0];
         if (topMatch && topMatch.score >= 0.9 && topMatch.d.base_type === base_type) {
           const dupWarn = document.getElementById("dupWarn");
-          dupWarn.textContent = `小提醒：你的口感分布跟站上的「${topMatch.d.name}」（同為${base_type}）很接近（餘弦相似度 ${Math.round(topMatch.score * 100)}%）。確認要取新名字發布，請再按一次「確認仍要發布」。`;
+          dupWarn.textContent = `小提醒：口感分布跟「${topMatch.d.name}」（同為${base_type}）很接近（餘弦相似度 ${Math.round(topMatch.score * 100)}%）。確認要新增，請再按一次「確認仍要新增」。`;
           dupWarn.classList.add("open");
-          document.getElementById("confirmSubmitBtn").textContent = "確認仍要發布";
+          document.getElementById("confirmSubmitBtn").textContent = "確認仍要新增";
           pendingDupBypass = true;
           return;
         }
       }
 
       const est_abv = calcAbv(base_abv, mixer_abv, ratioObj);
-      const newDrink = {
-        id: `c_${Date.now()}`,
-        name,
-        author_name,
-        base_type,
-        base_item,
-        base_abv,
-        mixer,
-        mixer_abv,
-        ratio: ratioObj.text,
-        ratio_alcohol: ratioObj.ra,
-        ratio_mixer: ratioObj.rm,
-        est_abv,
-        abv_level: getAbvLevel(est_abv),
-        ice,
-        flavors,
-        tags: [base_type, "網友投稿"],
-        cluster_id: -1,
-        cluster_label: assignClusterLabel(flavors),
-        vibe_note: document.getElementById("sVibe").value.trim() || `${base_item}配${mixer}的網友特調`,
+      const drinkObj = {
+        id: editId || `c_${Date.now()}`,
+        name, base_type, base_item, base_abv, mixer, mixer_abv,
+        ratio: ratioObj.text, ratio_alcohol: ratioObj.ra, ratio_mixer: ratioObj.rm,
+        est_abv, abv_level: getAbvLevel(est_abv), ice, flavors,
+        tags: [base_type, "我的特調"],
+        cluster_id: -1, cluster_label: assignClusterLabel(flavors),
+        vibe_note: document.getElementById("sVibe").value.trim() || `${base_item}配${mixer}的自訂特調`,
         tip: document.getElementById("sTip").value.trim()
       };
 
-      customDrinks.unshift(newDrink);
-      saveJson(LS_CUSTOM, customDrinks);
-
-      e.target.reset();
-      FLAVOR_KEYS.forEach(k => { document.getElementById(`v_${k}`).textContent = document.getElementById(`s_${k}`).value; });
-      pendingDupBypass = false;
-      document.getElementById("dupWarn").classList.remove("open");
-      document.getElementById("confirmSubmitBtn").textContent = "發布到我的特調";
-      updateSubmitPreview();
-      submitModal.classList.remove("open");
-
-      currentView = "community";
-      document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.view === "community"));
-      renderGrid();
-      showToast(`已發布「${name}」（本機暫存）`);
+      if (editId) {
+        const idx = state.customDrinks.findIndex(x => x.id === editId);
+        if (idx !== -1) state.customDrinks[idx] = drinkObj;
+        saveState();
+        submitModal.classList.remove("open");
+        renderGrid();
+        showToast(`已更新「${name}」`);
+      } else {
+        state.customDrinks.unshift(drinkObj);
+        saveState();
+        submitModal.classList.remove("open");
+        currentView = "custom";
+        filterStatus = "default";
+        filterBase = "全部";
+        filterCluster = "全部";
+        filterAbv = "全部";
+        searchQuery = "";
+        searchInput.value = "";
+        document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.view === "custom"));
+        buildFilterButtons();
+        renderGrid();
+        showToast(`已新增「${name}」`);
+      }
     });
 
-    // Global events
+    function renderBackupSummary() {
+      const customCnt = state.customDrinks.length;
+      const stCnt = Object.keys(state.statusMap).length;
+      const stampCnt = Object.keys(state.stampsMap).length;
+      const noteCnt = Object.values(state.notesMap).reduce((sum, arr) => sum + arr.length, 0);
+
+      const parts = [];
+      if (customCnt > 0) parts.push(`我的特調 ${customCnt} 杯`);
+      if (stCnt > 0) parts.push(`已標記狀態 ${stCnt} 杯`);
+      if (stampCnt > 0) parts.push(`已蓋印章 ${stampCnt} 杯`);
+      if (noteCnt > 0) parts.push(`試喝筆記 ${noteCnt} 則`);
+
+      document.getElementById("backupSummary").textContent = parts.length
+        ? `目前本機紀錄：${parts.join("・")}`
+        : "目前尚未建立任何個人紀錄，標記狀態、蓋章或新增特調後就能備份。";
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function todayStamp() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const payload = { app: "CVS BAR", version: 1, exportedAt: new Date().toISOString(), ...state };
+      const filename = `cvs-bar-backup-${todayStamp()}.json`;
+      downloadFile(filename, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+      showToast(`已下載 ${filename}`);
+    });
+
+    function csvCell(v) {
+      const s = String(v ?? "");
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = [
+        "id", "source", "name", "base_type", "base_item", "base_abv",
+        "mixer", "mixer_abv", "ratio", "est_abv", "abv_level", "ice",
+        ...FLAVOR_KEYS, "cluster_label", "status", "stamps",
+        "favorite_flag", "notes_count", "latest_note", "vibe_note", "tip"
+      ];
+      const rows = getAllDrinks().map(d => {
+        const stamps = getStamps(d.id);
+        const notes = getNotes(d.id);
+        return [
+          d.id, d.source, d.name, d.base_type, d.base_item, d.base_abv,
+          d.mixer, d.mixer_abv, d.ratio, d.est_abv, d.abv_level, d.ice,
+          ...FLAVOR_KEYS.map(k => d.flavors?.[k] ?? 1),
+          d.cluster_label, getStatus(d.id),
+          stamps.map(k => getStampDef(k)?.label || k).join(","),
+          stamps.includes("favorite") ? 1 : 0,
+          notes.length, notes[0]?.content || "", d.vibe_note || "", d.tip || ""
+        ].map(csvCell).join(",");
+      });
+      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const filename = `cvs-bar-personal-${todayStamp()}.csv`;
+      downloadFile(filename, csv, "text/csv;charset=utf-8");
+      showToast(`已下載 ${filename}`);
+    });
+
+    document.getElementById("triggerImportBtn").addEventListener("click", () => {
+      document.getElementById("importMsg").textContent = "";
+      document.getElementById("importFileInput").value = "";
+      document.getElementById("importFileInput").click();
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      const msgEl = document.getElementById("importMsg");
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || typeof parsed !== "object" || (!Array.isArray(parsed.customDrinks) && !parsed.statusMap && !parsed.stampsMap && !parsed.notesMap)) {
+          throw new Error("格式不符合 CVS BAR 備份檔");
+        }
+        const incoming = sanitizeState(parsed);
+        const mode = document.querySelector('input[name="importMode"]:checked')?.value || "merge";
+
+        if (mode === "replace") {
+          if (!confirm("覆蓋還原會用這份檔案取代目前的本機紀錄，確定要繼續嗎？")) return;
+          state = incoming;
+        } else {
+          const byId = new Map(state.customDrinks.map(d => [d.id, d]));
+          incoming.customDrinks.forEach(d => byId.set(d.id, d));
+          state.customDrinks = Array.from(byId.values());
+
+          Object.entries(incoming.statusMap).forEach(([id, st]) => { state.statusMap[id] = st; });
+          Object.entries(incoming.stampsMap).forEach(([id, arr]) => {
+            const merged = new Set([...(state.stampsMap[id] || []), ...arr]);
+            if (merged.size) state.stampsMap[id] = Array.from(merged);
+          });
+          Object.entries(incoming.notesMap).forEach(([id, list]) => {
+            const existingIds = new Set((state.notesMap[id] || []).map(x => x.id));
+            const added = list.filter(x => !existingIds.has(x.id));
+            if (added.length) state.notesMap[id] = [...added, ...(state.notesMap[id] || [])];
+          });
+        }
+
+        saveState();
+        renderBackupSummary();
+        renderGrid();
+        msgEl.className = "import-msg ok";
+        msgEl.textContent = mode === "replace" ? "已成功覆蓋還原紀錄！" : "已成功合併匯入紀錄！";
+        showToast("備份匯入完成");
+      } catch (err) {
+        msgEl.className = "import-msg err";
+        msgEl.textContent = `匯入失敗：${err.message || "無法讀取檔案"}`;
+      }
+    });
+
+    document.getElementById("clearAllDataBtn").addEventListener("click", () => {
+      if (!confirm("確定要清空所有本機紀錄（自訂特調、狀態、印章、筆記）嗎？建議先匯出 JSON 備份！")) return;
+      state = { customDrinks: [], statusMap: {}, stampsMap: {}, notesMap: {} };
+      lastDrawnId = null;
+      drawResult.classList.remove("open");
+      saveState();
+      renderBackupSummary();
+      renderGrid();
+      document.getElementById("importMsg").textContent = "";
+      showToast("已清空本機紀錄");
+    });
+
     document.querySelectorAll(".nav-tab").forEach(tab => {
       tab.addEventListener("click", () => {
         currentView = tab.dataset.view;
         document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
         tab.classList.add("active");
+        if (currentView === "wishlist" || currentView === "tried") {
+          filterStatus = currentView;
+        } else if (filterStatus === "wishlist" || filterStatus === "tried") {
+          filterStatus = "default";
+        }
+        buildFilterButtons();
         renderGrid();
       });
     });
 
-    searchInput.addEventListener("input", () => {
-      searchQuery = searchInput.value;
-      renderGrid();
-    });
-    sortSelect.addEventListener("change", () => {
-      sortMode = sortSelect.value;
-      renderGrid();
-    });
+    searchInput.addEventListener("input", () => { searchQuery = searchInput.value; renderGrid(); });
+    sortSelect.addEventListener("change", () => { sortMode = sortSelect.value; renderGrid(); });
 
     document.getElementById("drawBtn").addEventListener("click", () => {
-      const pool = getFilteredDrinks();
-      const source = pool.length ? pool : getAllDrinks();
+      const pool = getFilteredDrinks().filter(d => getStatus(d.id) !== "archived");
+      const fallbackPool = getAllDrinks().filter(d => getStatus(d.id) !== "archived");
+      const source = pool.length ? pool : fallbackPool;
       if (!source.length) return;
       const pick = source[Math.floor(Math.random() * source.length)];
       lastDrawnId = pick.id;
@@ -1113,14 +1657,9 @@
       `;
       drawResult.classList.add("open");
     });
-    document.getElementById("drawOpenBtn").addEventListener("click", () => {
-      if (lastDrawnId) openDetailModal(lastDrawnId);
-    });
+    document.getElementById("drawOpenBtn").addEventListener("click", () => { if (lastDrawnId) openDetailModal(lastDrawnId); });
 
-    document.getElementById("openSubmitBtn").addEventListener("click", () => {
-      updateSubmitPreview();
-      submitModal.classList.add("open");
-    });
+    document.getElementById("openSubmitBtn").addEventListener("click", () => openSubmitModal(null));
     document.getElementById("closeSubmitBtn").addEventListener("click", () => submitModal.classList.remove("open"));
     document.getElementById("cancelSubmitBtn").addEventListener("click", () => submitModal.classList.remove("open"));
     submitModal.addEventListener("click", (e) => { if (e.target === submitModal) submitModal.classList.remove("open"); });
@@ -1128,8 +1667,17 @@
     document.getElementById("closeDetailBtn").addEventListener("click", () => detailModal.classList.remove("open"));
     detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.classList.remove("open"); });
 
-    // Load drinks.json
+    document.getElementById("openBackupBtn").addEventListener("click", () => {
+      document.getElementById("importMsg").textContent = "";
+      renderBackupSummary();
+      backupModal.classList.add("open");
+    });
+    document.getElementById("closeBackupBtn").addEventListener("click", () => backupModal.classList.remove("open"));
+    document.getElementById("doneBackupBtn").addEventListener("click", () => backupModal.classList.remove("open"));
+    backupModal.addEventListener("click", (e) => { if (e.target === backupModal) backupModal.classList.remove("open"); });
+
     async function init() {
+      loadOrMigrateState();
       buildFilterButtons();
       try {
         const res = await fetch("./drinks.json");
